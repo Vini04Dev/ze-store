@@ -1,0 +1,104 @@
+/* Vitrine: três categorias que se revezam enquanto a página rola. */
+#vitrine {
+    height: 380vh;
+}
+
+.vitrine-palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 620px;
+    overflow: clip;
+}
+
+/* Nomes de produtos correndo ao fundo */
+.palavras {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    font-size: 21vh;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    color: rgba(12, 12, 13, 0.045);
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+
+.palavras span {
+    transform: translateX(calc(-12vw + var(--anda, 0) * var(--sentido) * 34vw));
+}
+
+.palavras span:nth-child(odd) { --sentido: -1; }
+.palavras span:nth-child(even) { --sentido: 1; margin-left: -30vw; }
+
+.cena {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    padding: 90px var(--margem) 90px;
+    pointer-events: none;
+}
+
+.cena p {
+    max-width: 32ch;
+    margin: 1.4rem 0 2rem;
+    font-size: 1.15rem;
+    color: #45454a;
+}
+
+.cena-texto {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.45s, transform 0.8s var(--curva);
+}
+
+.cena-fotos {
+    position: relative;
+    height: 74vh;
+}
+
+.cena-fotos img {
+    position: absolute;
+    object-fit: contain;
+    opacity: 0;
+    filter: drop-shadow(0 34px 30px rgba(0, 0, 0, 0.26));
+    transition: opacity 0.45s, transform 0.95s var(--curva);
+}
+
+.cena-fotos img:nth-child(1) { z-index: 1; top: 8%; left: 24%; width: 52%; height: 84%; transform: translateY(40vh) scale(0.8); }
+.cena-fotos img:nth-child(2) { top: 2%; left: -4%; width: 38%; height: 60%; transform: translate(-16vw, 20vh) rotate(-24deg); }
+.cena-fotos img:nth-child(3) { top: 34%; left: 66%; width: 38%; height: 60%; transform: translate(18vw, 14vh) rotate(26deg); }
+
+/* A cena que já passou sai por cima; a próxima espera embaixo */
+.cena.passou .cena-texto { transform: translateY(-50px); }
+.cena.passou img:nth-child(1) { transform: translateY(-40vh) scale(0.8); }
+.cena.passou img:nth-child(2) { transform: translate(-16vw, -20vh) rotate(18deg); }
+.cena.passou img:nth-child(3) { transform: translate(18vw, -24vh) rotate(-18deg); }
+
+.palavras.atual { opacity: 1; }
+.cena.atual { z-index: 1; pointer-events: auto; }
+.cena.atual .cena-texto { opacity: 1; transform: none; }
+.cena.atual img { opacity: 1; }
+.cena.atual img:nth-child(1) { transform: none; }
+.cena.atual img:nth-child(2) { transform: rotate(-7deg); }
+.cena.atual img:nth-child(3) { transform: rotate(8deg); }
+
+.vitrine-palco .filtros {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 820px) {
+    .cena { grid-template-columns: 1fr; align-content: center; }
+    .cena-fotos { height: 40vh; order: -1; }
+    .palavras { font-size: 14vh; }
+}
