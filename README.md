@@ -13,6 +13,7 @@ This is a demo: products, prices and reviews are samples, and nothing is for sal
 - **Shopping cart** that keeps its items in the browser and stays in sync between open tabs
 - **Opening driven by scroll**: the logo shrinks into the floating bar while the products drift away, and scrolling back reverses it
 - **Showcase** that goes through clothing, electronics and jewelry as the page scrolls, with a link to each filtered category
+- **Product wheel** with the best-rated items: scrolling turns it, and the one in front shows its name, rating and price in the center
 - **Liquid glass** on the bar and buttons: a displacement map bends what passes behind the edges. It works in Chromium browsers; the others show a plain blur
 
 ## Running
@@ -35,8 +36,9 @@ Then open http://localhost:5080.
 | `dados/produtos.json` | Product list |
 | `js/produtos.js` | Loads the products and builds the cards |
 | `js/carrinho.js` | Shopping cart |
-| `js/abertura.js`, `js/vitrine.js` | Scroll-driven opening and showcase |
-| `js/catalogo.js`, `js/avaliacoes.js` | Filters, reviews and the About section |
+| `js/abertura.js`, `js/vitrine.js`, `js/roda.js` | Scroll-driven opening, showcase and product wheel |
+| `js/catalogo.js`, `js/avaliacoes.js` | Filters and reviews |
+| `js/faixa.js`, `js/sobre.js` | Moving strip, About section and closing call |
 | `js/vidro.js` | Glass effect |
 | `js/loja.js`, `js/produto.js` | Entry point of each page |
 | `css/` | One file per part of the site, plus `base.css` |
