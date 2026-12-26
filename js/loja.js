@@ -3,6 +3,7 @@ import { carregarProdutos } from './produtos.js';
 import { iniciarAbertura } from './abertura.js';
 import { iniciarVitrine } from './vitrine.js';
 import { iniciarCatalogo } from './catalogo.js';
+import { iniciarRoda } from './roda.js';
 import { iniciarAvaliacoes } from './avaliacoes.js';
 import './faixa.js';
 import './carrinho.js';
@@ -20,6 +21,7 @@ try {
     iniciarAbertura(produtos);
     iniciarVitrine(produtos);
     iniciarCatalogo(produtos);
+    iniciarRoda(produtos);
     iniciarAvaliacoes(produtos);
 } catch (erro) {
     console.error(erro);
