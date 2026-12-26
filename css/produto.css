@@ -1,0 +1,110 @@
+/* Página de produto. */
+.produto {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    min-height: 100vh;
+    padding-top: 110px;
+    padding-bottom: 3rem;
+}
+
+.produto .foto {
+    position: relative;
+    height: min(74vh, 700px);
+    padding: 3rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35));
+    border-radius: 36px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.produto .foto img {
+    filter: drop-shadow(0 40px 34px rgba(0, 0, 0, 0.26));
+    animation: chegar 0.9s var(--curva);
+}
+
+@keyframes chegar {
+    from { opacity: 0; transform: translateY(40px) scale(0.92); }
+}
+
+.voltar {
+    font-size: 0.95rem;
+    color: var(--suave);
+}
+
+.voltar:hover {
+    color: var(--tinta);
+}
+
+.ficha h1 {
+    margin: 0.3rem 0 0.8rem;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    word-spacing: 0.05em;
+    text-wrap: balance;
+}
+
+.compra {
+    margin: 1.8rem 0;
+    padding: 1.6rem;
+    border-radius: 28px;
+}
+
+.compra .precos {
+    margin: 0;
+}
+
+.compra .precos strong {
+    font-size: 2.6rem;
+    line-height: 1.1;
+}
+
+.compra p {
+    color: var(--suave);
+}
+
+.compra > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.4rem;
+}
+
+.compra .quantidade button {
+    width: 46px;
+    height: 52px;
+}
+
+.compra .botao {
+    flex: 1;
+}
+
+.descricao {
+    max-width: 58ch;
+}
+
+.ficha ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.4rem;
+    list-style: none;
+}
+
+.ficha li {
+    padding: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 99px;
+}
+
+#relacionados {
+    padding-block: 4rem 7rem;
+}
+
+@media (max-width: 820px) {
+    .produto { grid-template-columns: 1fr; }
+    .produto .foto { height: 46vh; }
+}
