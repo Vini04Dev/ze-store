@@ -137,26 +137,32 @@ h2 span {
     grid-template-columns: 1fr 116px 1fr;
     align-items: center;
     height: 58px;
-    padding: 0 28px;
+    padding: 0 14px;
     border-radius: 29px;
     transform: translateX(-50%);
 }
 
 .barra div {
     display: flex;
-    gap: 28px;
+    gap: 4px;
 }
 
 .barra a {
+    padding: 6px 14px;
+    border-radius: 20px;
     font-size: 0.95rem;
     font-weight: 500;
     opacity: 0.62;
-    transition: opacity 0.25s;
+    transition: opacity 0.25s, background 0.4s;
 }
 
 .barra a:hover,
 .barra a.ativo {
     opacity: 1;
+}
+
+.barra a.ativo {
+    background: rgba(12, 12, 13, 0.08);
 }
 
 .barra div:last-child {
@@ -199,8 +205,7 @@ h2 span {
 @media (max-width: 820px) {
     :root { --margem: 1.2rem; }
     .barra { width: calc(100% - 24px); padding: 0 18px; }
-    .barra div { gap: 14px; }
-    .barra a { font-size: 0.8rem; }
+    .barra a { padding: 6px 8px; font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
