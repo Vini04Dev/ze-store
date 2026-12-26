@@ -145,6 +145,52 @@ mark {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
+/* Convite final, com as categorias girando em volta */
+#convite {
+    display: grid;
+    place-items: center;
+    padding: 7rem 0 6rem;
+    color: #fff;
+    background: #0c0c0d;
+}
+
+.selo-giro {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2rem;
+    width: min(680px, 92vw);
+    aspect-ratio: 1;
+    text-align: center;
+}
+
+.selo-giro svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(calc(var(--giro, 0) * 1deg));
+}
+
+.selo-giro text {
+    font-size: 23px;
+    white-space: pre;
+    fill: #a5a5ab;
+}
+
+.selo-giro h2 {
+    max-width: 11ch;
+    font-size: clamp(2rem, 3.8vw, 3.3rem);
+}
+
+.selo-giro h2 span {
+    display: block;
+}
+
+.selo-giro .botao {
+    color: #0c0c0d;
+    background: #fff;
+}
+
 footer {
     padding-block: 4rem 2rem;
     color: #a5a5ab;

@@ -1,4 +1,4 @@
-// Seção Sobre: abre e acende as frases com a rolagem.
+// Seção Sobre e convite final: abrem, acendem e giram com a rolagem.
 const frases = document.querySelectorAll('.frases p');
 // Separa as palavras; o CSS acende uma por vez conforme --acesa sobe
 frases.forEach(frase => {
@@ -9,9 +9,11 @@ frases.forEach(frase => {
     frase.replaceChildren(...palavras);
 });
 
+const selo = document.querySelector('.selo-giro');
 const sobre = document.getElementById('sobre');
 const acender = () => {
     const { top } = sobre.getBoundingClientRect();
+    selo.style.setProperty('--giro', (selo.getBoundingClientRect().top * -0.09).toFixed(1));
     document.body.classList.toggle('escuro', top < 50);
     sobre.style.setProperty('--abre', Math.min(1, Math.max(0, 1 - top / innerHeight)).toFixed(3));
     frases.forEach(frase => {
