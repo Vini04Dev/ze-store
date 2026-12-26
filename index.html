@@ -22,7 +22,7 @@
         if (!location.hash && !document.referrer.startsWith(location.origin) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             history.scrollRestoration = 'manual';
             document.documentElement.classList.add('entrando');
-            setTimeout(() => document.documentElement.classList.remove('entrando'), 15000);
+            setTimeout(() => document.documentElement.classList.remove('entrando'), 9000);
         }
     </script>
     <script type="module" src="js/loja.js"></script>

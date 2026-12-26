@@ -15,7 +15,6 @@ const MINIATURA = 0.62;
 const GIRO_FINAL = -2;
 
 const raiz = document.documentElement;
-const espera = ms => new Promise(r => setTimeout(r, ms));
 const entre = (a, b, t) => a + (b - a) * t;
 const suave = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 2 ** (20 * t - 10) / 2 : (2 - 2 ** (10 - 20 * t)) / 2);
 
@@ -66,6 +65,12 @@ function expandir(largura, altura) {
 export async function mostrarEntrada(produtos) {
     if (!raiz.classList.contains('entrando')) return;
     const { body } = document;
+    // Clique, tecla ou rolagem pula direto para a expansão
+    const pulo = new AbortController();
+    const pulou = new Promise(pular => ['pointerdown', 'keydown', 'wheel'].forEach(evento =>
+        addEventListener(evento, pular, { passive: true, signal: pulo.signal })));
+    const espera = ms => Promise.race([new Promise(r => setTimeout(r, ms)), pulou]);
+
     const camada = document.createElement('div');
     camada.className = 'entrada';
     camada.setAttribute('aria-hidden', 'true');
@@ -110,6 +115,7 @@ export async function mostrarEntrada(produtos) {
     contar(1);
     await espera(1200 + PAUSA - INTERVALO);
 
+    pulo.abort();
     camada.classList.add('saindo');
     cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
     body.getAnimations().forEach(animacao => animacao.cancel());
