@@ -2,9 +2,9 @@
 import { reais } from './produtos.js';
 
 const CENAS = [
-    { categoria: 'Roupas', titulo: 'Para vestir todo dia.', texto: 'Jaquetas, camisetas e mochilas que vão bem na rua, no trabalho e na viagem.', fotos: [3, 16, 1], palavras: ['Jaqueta Camiseta Mochila', 'Blusa Capa Algodão Fleece', 'Raglan Capuz Jaqueta', 'Mochila Camiseta Blusa'] },
-    { categoria: 'Eletrônicos', titulo: 'Seu setup em outro nível.', texto: 'Monitores, SSDs e HDs para jogar, trabalhar e guardar tudo.', fotos: [14, 12, 11], palavras: ['Monitor SSD Full HD', '144 Hz QLED 4 TB USB 3.0', 'Setup Monitor Gamer', 'SSD HD Externo Curvo'] },
-    { categoria: 'Joias', titulo: 'O detalhe que faz o look.', texto: 'Pulseiras, anéis e alianças para usar ou dar de presente.', fotos: [5, 6, 8], palavras: ['Pulseira Anel Aliança', 'Ouro Prata Rosé Brilho', 'Anel Pulseira Presente', 'Prata Aliança Ouro'] },
+    { categoria: 'Roupas', titulo: 'Para vestir <span>todo dia.</span>', texto: 'Jaquetas, camisetas e mochilas que vão bem na rua, no trabalho e na viagem.', fotos: [3, 16, 1], palavras: ['Jaqueta Camiseta Mochila', 'Blusa Capa Algodão Fleece', 'Raglan Capuz Jaqueta', 'Mochila Camiseta Blusa'] },
+    { categoria: 'Eletrônicos', titulo: 'Seu setup <span>em outro nível.</span>', texto: 'Monitores, SSDs e HDs para jogar, trabalhar e guardar tudo.', fotos: [14, 12, 11], palavras: ['Monitor SSD Full HD', '144 Hz QLED 4 TB USB 3.0', 'Setup Monitor Gamer', 'SSD HD Externo Curvo'] },
+    { categoria: 'Joias', titulo: 'O detalhe <span>que faz o look.</span>', texto: 'Pulseiras, anéis e alianças para usar ou dar de presente.', fotos: [5, 6, 8], palavras: ['Pulseira Anel Aliança', 'Ouro Prata Rosé Brilho', 'Anel Pulseira Presente', 'Prata Aliança Ouro'] },
 ];
 
 export function iniciarVitrine(produtos) {

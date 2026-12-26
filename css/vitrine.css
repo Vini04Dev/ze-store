@@ -58,6 +58,11 @@
     transition: opacity 0.45s, transform 0.8s var(--curva);
 }
 
+
+.cena h2 span {
+    display: block;
+}
+
 .cena-fotos {
     position: relative;
     height: 74vh;

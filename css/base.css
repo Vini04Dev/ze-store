@@ -75,6 +75,11 @@ h2 {
     text-wrap: balance;
 }
 
+/* Segunda parte do título, mais leve */
+h2 span {
+    font-weight: 300;
+}
+
 .largura {
     padding-inline: var(--margem);
 }
