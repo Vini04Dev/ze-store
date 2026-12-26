@@ -31,6 +31,7 @@ export function iniciarVitrine(produtos) {
     const botoes = [...palco.querySelectorAll('.filtros button')];
     const percurso = () => secao.offsetHeight - palco.offsetHeight;
     let atual = -1;
+    let tom = '';
 
     function acompanhar() {
         const topo = secao.getBoundingClientRect().top;
@@ -39,7 +40,8 @@ export function iniciarVitrine(produtos) {
         palco.style.setProperty('--anda', andou.toFixed(4));
         palco.style.setProperty('--parte', (andou * CENAS.length - indice).toFixed(3));
         const naTela = topo < innerHeight * 0.55 && topo > -secao.offsetHeight + innerHeight * 0.45;
-        document.body.dataset.tom = naTela ? CENAS[indice].categoria : '';
+        const novoTom = naTela ? CENAS[indice].categoria : '';
+        if (novoTom !== tom) document.body.dataset.tom = tom = novoTom;
         if (indice === atual) return;
         atual = indice;
         cenas.forEach((cena, i) => {
