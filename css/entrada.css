@@ -1,0 +1,102 @@
+/* Entrada: os produtos sobem empilhados e o último cartão, que é a própria página, expande.
+   A camada fica fora do body, porque o body inteiro vira o último cartão (js/entrada.js). */
+.entrando {
+    overflow: hidden;
+    background: #fff;
+}
+
+.entrando body {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--fundo);
+    visibility: hidden;
+}
+
+.entrada {
+    --alto: min(56vh, 580px);
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #0c0c0d;
+}
+
+/* Nome da loja partido, um lado de cada vez da pilha */
+.entrada p {
+    position: absolute;
+    top: 50%;
+    overflow: hidden;
+    font-size: clamp(3.4rem, 9vw, 9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+    transform: translateY(-50%);
+}
+
+.entrada .esquerda { left: var(--margem); }
+.entrada .direita { right: var(--margem); font-weight: 300; }
+
+.entrada p span {
+    display: block;
+    padding-right: 0.06em;
+    animation: subir 0.9s var(--curva) both;
+}
+
+@keyframes subir {
+    from { transform: translateY(110%); }
+}
+
+.entrada output {
+    position: absolute;
+    right: var(--margem);
+    bottom: 1.6rem;
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.entrada .linha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #0c0c0d;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.5s var(--curva);
+}
+
+.entrada .cartao-entrada {
+    position: absolute;
+    top: calc(50% - var(--alto) / 2);
+    left: calc(50% - var(--alto) * 0.4);
+    display: grid;
+    place-items: center;
+    width: calc(var(--alto) * 0.8);
+    height: var(--alto);
+}
+
+.entrada .cartao-entrada img {
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.35));
+}
+
+.entrada.saindo output,
+.entrada.saindo .linha {
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.entrada.saindo p span {
+    transform: translateY(-110%);
+    transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+    animation: none;
+}

@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/entrada.css">
     <link rel="stylesheet" href="css/abertura.css">
     <link rel="stylesheet" href="css/faixa.css">
     <link rel="stylesheet" href="css/vitrine.css">
@@ -16,6 +17,14 @@
     <link rel="stylesheet" href="css/roda.css">
     <link rel="stylesheet" href="css/final.css">
     <link rel="stylesheet" href="css/carrinho.css">
+    <script>
+        // A entrada só toca para quem chega na loja, não para quem volta de um produto ou abre uma seção
+        if (!location.hash && !document.referrer.startsWith(location.origin) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            history.scrollRestoration = 'manual';
+            document.documentElement.classList.add('entrando');
+            setTimeout(() => document.documentElement.classList.remove('entrando'), 15000);
+        }
+    </script>
     <script type="module" src="js/loja.js"></script>
 </head>
 <body>

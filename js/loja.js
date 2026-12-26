@@ -1,5 +1,6 @@
 // Página inicial.
 import { carregarProdutos } from './produtos.js';
+import { mostrarEntrada } from './entrada.js';
 import { iniciarAbertura } from './abertura.js';
 import { iniciarVitrine } from './vitrine.js';
 import { iniciarCatalogo } from './catalogo.js';
@@ -24,7 +25,11 @@ try {
     iniciarCatalogo(produtos);
     iniciarRoda(produtos);
     iniciarAvaliacoes(produtos);
+    await mostrarEntrada(produtos);
 } catch (erro) {
     console.error(erro);
     document.getElementById('produtos').innerHTML = '<p class="vazio">Não foi possível carregar os produtos. Recarregue a página para tentar de novo.</p>';
+} finally {
+    document.documentElement.classList.remove('entrando');
+    history.scrollRestoration = 'auto';
 }
