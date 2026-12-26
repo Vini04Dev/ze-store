@@ -115,7 +115,10 @@
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.04em;
-    opacity: calc(0.16 + 0.84 * var(--acesa, 1));
+}
+
+.frases p > * {
+    opacity: clamp(0.16, (var(--acesa, 1) * 1.2 - var(--n, 0)) * 6, 1);
 }
 
 .garantias {
