@@ -121,6 +121,14 @@
     opacity: clamp(0.16, (var(--acesa, 1) * 1.2 - var(--n, 0)) * 6, 1);
 }
 
+mark {
+    padding: 0 0.35em 0.06em;
+    color: #0c0c0d;
+    background: #f3b98a;
+    border-radius: 0.35em;
+    white-space: nowrap;
+}
+
 .garantias {
     display: flex;
     flex-wrap: wrap;
