@@ -6,6 +6,7 @@ import { iniciarCatalogo } from './catalogo.js';
 import { iniciarRoda } from './roda.js';
 import { iniciarAvaliacoes } from './avaliacoes.js';
 import './faixa.js';
+import './sobre.js';
 import './carrinho.js';
 import './vidro.js';
 

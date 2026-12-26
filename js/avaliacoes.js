@@ -1,4 +1,4 @@
-// Avaliações e as frases da seção Sobre.
+// Avaliações dos clientes.
 const AVALIACOES = [
     { cliente: 'Italo', produto: 3, nota: 5, texto: 'Jaqueta muito boa, tecido excelente e a modelagem é show demais!' },
     { cliente: 'Mariana', produto: 18, nota: 5, texto: 'Produto de altíssima qualidade! Super confortável e chegou antes do prazo.' },
@@ -34,19 +34,4 @@ export function iniciarAvaliacoes(produtos) {
         const destino = noFim ? (sentido > 0 ? 0 : scrollWidth) : scrollLeft + passo * sentido;
         lista.scrollTo({ left: destino, behavior: 'smooth' });
     });
-
-    // Cada frase acende conforme sobe na tela
-    const frases = document.querySelectorAll('.frases p');
-    const sobre = document.getElementById('sobre');
-    const acender = () => {
-        const { top } = sobre.getBoundingClientRect();
-        document.body.classList.toggle('escuro', top < 50);
-        sobre.style.setProperty('--abre', Math.min(1, Math.max(0, 1 - top / innerHeight)).toFixed(3));
-        frases.forEach(frase => {
-            const altura = frase.getBoundingClientRect().top / innerHeight;
-            frase.style.setProperty('--acesa', Math.min(1, Math.max(0, (0.88 - altura) / 0.3)).toFixed(3));
-        });
-    };
-    addEventListener('scroll', acender, { passive: true });
-    acender();
 }
