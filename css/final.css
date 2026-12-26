@@ -1,0 +1,177 @@
+/* Avaliações, sobre e rodapé. */
+#avaliacoes {
+    padding-block: 7rem 8rem;
+}
+
+.avaliacoes-topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.setas {
+    display: flex;
+    gap: 8px;
+}
+
+.setas button {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    line-height: 1;
+    border-radius: 50%;
+    transition: background 0.3s, color 0.3s;
+}
+
+.setas button:hover {
+    color: #fff;
+    background: var(--tinta);
+}
+
+.carrossel {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 3rem;
+    margin-inline: calc(var(--margem) * -1);
+    padding: 0 var(--margem) 2rem;
+    overflow-x: auto;
+    scroll-padding-inline: var(--margem);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.avaliacao {
+    display: flex;
+    flex: 0 0 min(430px, 84vw);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 270px;
+    padding: 2rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
+    border-radius: 28px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 10px 30px -18px rgba(0, 0, 0, 0.25);
+    scroll-snap-align: start;
+}
+
+.avaliacao blockquote {
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.035em;
+}
+
+.avaliacao figcaption {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.avaliacao img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.avaliacao a {
+    color: var(--suave);
+}
+
+.avaliacao a:hover {
+    text-decoration: underline;
+}
+
+/* Sobre: a página escurece e as frases acendem com a rolagem */
+#sobre {
+    color: #fff;
+    background: radial-gradient(50% 55% at 22% 45%, #35302b, transparent 75%), #0c0c0d;
+    border-radius: 48px 48px 0 0;
+}
+
+#sobre .largura {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    align-items: center;
+    gap: 6vw;
+    min-height: 100vh;
+    padding-block: 8rem;
+}
+
+#sobre .ze {
+    width: min(100%, 62vh);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
+}
+
+.frases p {
+    margin-top: 1.6rem;
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    opacity: calc(0.16 + 0.84 * var(--acesa, 1));
+}
+
+.garantias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2.6rem;
+    list-style: none;
+}
+
+.garantias li {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+footer {
+    padding-block: 4rem 2rem;
+    color: #a5a5ab;
+    background: #0c0c0d;
+}
+
+footer .colunas {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+footer strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+footer .lema {
+    max-width: 14ch;
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    color: #fff;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+.demonstracao {
+    margin-top: 4rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 820px) {
+    #sobre .largura, footer .colunas { grid-template-columns: 1fr; }
+}
