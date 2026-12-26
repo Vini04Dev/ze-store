@@ -102,6 +102,22 @@
     transform: translateX(-50%);
 }
 
+/* Quanto falta para a próxima categoria */
+.vitrine-palco .filtros button {
+    position: relative;
+}
+
+.vitrine-palco .filtros button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 22px 7px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transform: scaleX(var(--parte, 0));
+    transform-origin: 0 50%;
+}
+
 @media (max-width: 820px) {
     .cena { grid-template-columns: 1fr; align-content: center; }
     .cena-fotos { height: 40vh; order: -1; }

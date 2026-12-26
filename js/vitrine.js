@@ -35,8 +35,9 @@ export function iniciarVitrine(produtos) {
     function acompanhar() {
         const topo = secao.getBoundingClientRect().top;
         const andou = Math.min(1, Math.max(0, -topo / percurso()));
-        palco.style.setProperty('--anda', andou.toFixed(4));
         const indice = Math.min(CENAS.length - 1, Math.floor(andou * CENAS.length));
+        palco.style.setProperty('--anda', andou.toFixed(4));
+        palco.style.setProperty('--parte', (andou * CENAS.length - indice).toFixed(3));
         const naTela = topo < innerHeight * 0.55 && topo > -secao.offsetHeight + innerHeight * 0.45;
         document.body.dataset.tom = naTela ? CENAS[indice].categoria : '';
         if (indice === atual) return;
