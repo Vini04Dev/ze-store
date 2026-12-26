@@ -4,6 +4,7 @@ import { iniciarAbertura } from './abertura.js';
 import { iniciarVitrine } from './vitrine.js';
 import { iniciarCatalogo } from './catalogo.js';
 import { iniciarAvaliacoes } from './avaliacoes.js';
+import './faixa.js';
 import './carrinho.js';
 import './vidro.js';
 

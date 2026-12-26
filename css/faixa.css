@@ -1,0 +1,49 @@
+/* Faixa correndo entre a abertura e a vitrine. */
+.faixa {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    color: #fff;
+    background: #0c0c0d;
+}
+
+.faixa div {
+    display: flex;
+    width: max-content;
+    animation: correr 38s linear infinite;
+}
+
+.faixa ul {
+    display: flex;
+    align-items: center;
+    padding: 1.4rem 0;
+    list-style: none;
+}
+
+.faixa li {
+    display: flex;
+    align-items: center;
+    font-size: clamp(1.7rem, 3.2vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.faixa b {
+    margin-right: 0.25em;
+    font-weight: 600;
+}
+
+/* O Zé separa um recado do outro */
+.faixa li::after {
+    content: '';
+    width: 1.25em;
+    height: 1.35em;
+    margin-inline: 0.75em;
+    background: url('../img/ze.webp') center / contain no-repeat;
+}
+
+@keyframes correr {
+    to { transform: translateX(-50%); }
+}
