@@ -123,7 +123,7 @@ h2 span {
     transition: transform 0.35s var(--curva);
 }
 
-.botao:hover { transform: scale(1.035); }
+@media (hover: hover) { .botao:hover { transform: scale(1.035); } }
 .botao:active { transform: scale(0.97); }
 
 .cheio {

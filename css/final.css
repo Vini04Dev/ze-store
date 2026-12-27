@@ -154,6 +154,7 @@ mark {
     position: absolute;
     inset: 0;
     transform: rotate(calc(var(--giro, 0) * 1deg));
+    will-change: transform;
 }
 
 .selo-giro text {
