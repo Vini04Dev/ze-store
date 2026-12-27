@@ -1,12 +1,12 @@
 /* Vitrine: três categorias que se revezam enquanto a página rola. */
 #vitrine {
-    height: 380vh;
+    height: 380svh;
 }
 
 .vitrine-palco {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100svh;
     min-height: 620px;
     overflow: clip;
 }
@@ -18,7 +18,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    font-size: 21vh;
+    font-size: 21svh;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.06em;
@@ -64,7 +64,7 @@
 
 .cena-fotos {
     position: relative;
-    height: 74vh;
+    height: 74svh;
 }
 
 .cena-fotos img {
@@ -75,15 +75,15 @@
     transition: opacity 0.45s, transform 0.95s var(--curva);
 }
 
-.cena-fotos img:nth-child(1) { z-index: 1; top: 8%; left: 24%; width: 52%; height: 84%; transform: translateY(40vh) scale(0.8); }
-.cena-fotos img:nth-child(2) { top: 2%; left: -4%; width: 38%; height: 60%; transform: translate(-16vw, 20vh) rotate(-24deg); }
-.cena-fotos img:nth-child(3) { top: 34%; left: 66%; width: 38%; height: 60%; transform: translate(18vw, 14vh) rotate(26deg); }
+.cena-fotos img:nth-child(1) { z-index: 1; top: 8%; left: 24%; width: 52%; height: 84%; transform: translateY(40svh) scale(0.8); }
+.cena-fotos img:nth-child(2) { top: 2%; left: -4%; width: 38%; height: 60%; transform: translate(-16vw, 20svh) rotate(-24deg); }
+.cena-fotos img:nth-child(3) { top: 34%; left: 66%; width: 38%; height: 60%; transform: translate(18vw, 14svh) rotate(26deg); }
 
 /* A cena que já passou sai por cima; a próxima espera embaixo */
 .cena.passou .cena-texto { transform: translateY(-50px); }
-.cena.passou img:nth-child(1) { transform: translateY(-40vh) scale(0.8); }
-.cena.passou img:nth-child(2) { transform: translate(-16vw, -20vh) rotate(18deg); }
-.cena.passou img:nth-child(3) { transform: translate(18vw, -24vh) rotate(-18deg); }
+.cena.passou img:nth-child(1) { transform: translateY(-40svh) scale(0.8); }
+.cena.passou img:nth-child(2) { transform: translate(-16vw, -20svh) rotate(18deg); }
+.cena.passou img:nth-child(3) { transform: translate(18vw, -24svh) rotate(-18deg); }
 
 .palavras.atual { opacity: 1; }
 .cena.atual { z-index: 1; pointer-events: auto; }
@@ -94,7 +94,9 @@
 .cena.atual img:nth-child(3) { transform: rotate(8deg); }
 
 @media (max-width: 820px) {
-    .cena { grid-template-columns: 1fr; align-content: center; }
-    .cena-fotos { height: 40vh; order: -1; }
-    .palavras { font-size: 14vh; }
+    .vitrine-palco { min-height: 0; }
+    .cena { grid-template-columns: 1fr; align-content: center; gap: 1.6rem; padding-block: 74px 70px; }
+    .cena-fotos { height: 38svh; order: -1; }
+    .cena p { margin: 0.8rem 0 1.3rem; font-size: 1rem; }
+    .palavras { font-size: 14svh; }
 }

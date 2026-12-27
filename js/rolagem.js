@@ -1,6 +1,19 @@
 // O que as animações ligadas à rolagem têm em comum.
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Celulares e tablets recebem animações mais leves; o CSS usa a mesma condição
+export const leve = matchMedia('(hover: none), (max-width: 820px)').matches;
+
+// Tamanho da tela. No celular a altura é a menor, com as barras do navegador abertas,
+// para nada pular quando elas somem durante a rolagem.
+const regua = document.createElement('div');
+regua.style.cssText = 'position: fixed; top: 0; width: 0; height: 100svh; visibility: hidden';
+document.body.append(regua);
+export const tela = {};
+const medirTela = () => Object.assign(tela, { largura: innerWidth, altura: regua.offsetHeight });
+addEventListener('resize', medirTela);
+medirTela();
+
 export const limitar = (valor, minimo = 0, maximo = 1) => Math.min(maximo, Math.max(minimo, valor));
 
 // Leva um valor aos poucos até onde a rolagem pede e chama mostrar(valor) a cada quadro.

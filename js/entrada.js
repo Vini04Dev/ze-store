@@ -1,5 +1,5 @@
 // Entrada da loja: os produtos sobem e se empilham, e o último cartão expande até virar a página.
-import { limitar } from './rolagem.js';
+import { leve, limitar, tela } from './rolagem.js';
 
 const CARTOES = [
     { id: 1, cor: '#e2a05f', x: -22, y: 10, giro: -5 },
@@ -34,11 +34,12 @@ function folha(x, y, largura, altura, raio, curva) {
 
 // Sobe girando e assenta na pilha; a folha chega curvada e volta com um leve balanço
 function subir(elemento, { x, y, giro, escala = 1 }, lado, dobra) {
-    const longe = innerHeight / 2 + Math.min(innerHeight * 0.56, 580);
+    const longe = tela.altura / 2 + Math.min(tela.altura * 0.56, 580);
     elemento.animate([
         { transform: `translate(${x + lado * 70}px, ${longe}px) rotate(${lado * 22}deg) scale(${escala * 1.2})` },
         { transform: `translate(${x}px, ${y}px) rotate(${giro}deg) scale(${escala})` },
     ], { duration: 1200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+    if (!dobra) return;
     elemento.animate([{ clipPath: dobra(30) }, { clipPath: dobra(-9), offset: 0.45 }, { clipPath: dobra(4), offset: 0.7 }, { clipPath: dobra(0) }],
         { duration: 1300, easing: 'ease-out', fill: 'both' });
 }
@@ -46,7 +47,7 @@ function subir(elemento, { x, y, giro, escala = 1 }, lado, dobra) {
 function cair(cartao, { x, giro }, i) {
     const lado = i % 2 ? 1 : -1;
     cartao.animate([
-        { transform: `translate(${x + lado * 130}px, ${innerHeight * 1.15}px) rotate(${giro + lado * 28}deg)` },
+        { transform: `translate(${x + lado * 130}px, ${tela.altura * 1.15}px) rotate(${giro + lado * 28}deg)` },
     ], { duration: 1000, delay: (CARTOES.length - i) * 45, easing: 'cubic-bezier(0.55, 0.06, 0.68, 0.19)', fill: 'forwards' });
 }
 
@@ -58,14 +59,38 @@ function expandir(largura, altura, miniatura) {
             const passou = limitar((agora - inicio) / EXPANSAO);
             const t = suave(passou);
             const escala = entre(miniatura, 1, t);
-            const l = entre(largura, innerWidth, t) / escala;
-            const a = entre(altura, innerHeight, t) / escala;
+            const l = entre(largura, tela.largura, t) / escala;
+            const a = entre(altura, tela.altura, t) / escala;
             style.transform = `rotate(${entre(GIRO_FINAL, 0, t)}deg) scale(${escala})`;
-            style.clipPath = folha((innerWidth - l) / 2, (innerHeight - a) / 2, l, a, entre(24, 0, t), Math.sin(Math.PI * t) * 34);
+            style.clipPath = folha((tela.largura - l) / 2, (tela.altura - a) / 2, l, a, entre(24, 0, t), Math.sin(Math.PI * t) * 34);
             if (passou < 1) requestAnimationFrame(quadro);
             else pronto();
         });
     });
+}
+
+// No celular o último cartão é uma peça à parte, e não a página recortada, que pesa demais.
+// Só transform e opacidade se movem: o fundo cresce e a logo vai até o lugar da logo da página.
+function criarUltimo() {
+    const ultimo = document.createElement('div');
+    ultimo.className = 'cartao-entrada ultimo';
+    ultimo.innerHTML = `<i></i><div class="copia">${document.querySelector('.marca').innerHTML}</div>`;
+    return ultimo;
+}
+
+async function expandirLeve(camada, ultimo) {
+    const [fundo, copia] = ultimo.children;
+    const alvo = document.querySelector('.marca').getBoundingClientRect();
+    const tempo = { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' };
+    const cobrir = Math.max(tela.largura / ultimo.offsetWidth, tela.altura / ultimo.offsetHeight) * 1.3;
+    const x = alvo.left + alvo.width / 2 - tela.largura / 2;
+    const y = alvo.top + alvo.height / 2 - tela.altura / 2;
+    ultimo.animate([{ transform: 'rotate(0deg)' }], tempo);
+    fundo.animate([{ transform: `scale(${cobrir})` }], tempo);
+    await copia.animate([{ transform: `translate(${x}px, ${y}px) scale(${alvo.width / copia.offsetWidth})` }], tempo).finished;
+    document.body.style.visibility = 'visible';
+    raiz.classList.add('revelando');
+    await camada.animate([{ opacity: 0 }], { duration: 350, delay: 60, fill: 'forwards' }).finished;
 }
 
 export async function mostrarEntrada(produtos) {
@@ -78,9 +103,9 @@ export async function mostrarEntrada(produtos) {
     const espera = ms => Promise.race([new Promise(r => setTimeout(r, ms)), pulou]);
 
     const camada = document.createElement('div');
-    camada.className = 'entrada';
+    camada.className = leve ? 'entrada leve' : 'entrada';
     camada.setAttribute('aria-hidden', 'true');
-    camada.innerHTML = '<p class="esquerda"><span>Zé</span></p><p class="direita"><span>Store</span></p><output>0</output><i class="linha"></i>';
+    camada.innerHTML = '<div class="nome"><p class="esquerda"><span>Zé</span></p><p class="direita"><span>Store</span></p></div><output>0</output><i class="linha"></i>';
     raiz.append(camada);
 
     const contador = camada.querySelector('output');
@@ -91,7 +116,7 @@ export async function mostrarEntrada(produtos) {
     };
 
     // Mesma altura do --alto no css/entrada.css
-    const altura = Math.min(innerHeight * 0.56, innerWidth * 0.46, 580);
+    const altura = Math.min(tela.altura * 0.56, tela.largura * (tela.largura > 820 ? 0.46 : 0.88), 580);
     const largura = altura * 0.8;
     const fotos = CARTOES.map(({ id }) => {
         const foto = new Image();
@@ -110,28 +135,39 @@ export async function mostrarEntrada(produtos) {
         elemento.append(fotos[i]);
         camada.append(elemento);
         cartoes.push(elemento);
-        subir(elemento, cartao, i % 2 ? 1 : -1, curva => folha(0, 0, largura, altura, 16, curva));
+        subir(elemento, cartao, i % 2 ? 1 : -1, !leve && (curva => folha(0, 0, largura, altura, 16, curva)));
         contar((i + 1) / (CARTOES.length + 1));
         await espera(INTERVALO);
     }
 
-    // O último cartão é a página inteira, recortada e reduzida até a logo caber nele
-    const logo = document.querySelector('.marca').getBoundingClientRect().width;
-    const miniatura = largura * LARGURA_LOGO / logo;
-    const [l, a] = [largura / miniatura, altura / miniatura];
-    body.style.visibility = 'visible';
-    subir(body, { x: 0, y: 0, giro: GIRO_FINAL, escala: miniatura }, 1, curva => folha((innerWidth - l) / 2, (innerHeight - a) / 2, l, a, 24, curva));
-    contar(1);
-    await espera(1200 + PAUSA - INTERVALO);
-
-    pulo.abort();
-    camada.classList.add('saindo');
-    cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
-    body.getAnimations().forEach(animacao => animacao.cancel());
-    setTimeout(() => raiz.classList.add('revelando'), EXPANSAO * 0.45);
-    await expandir(largura, altura, miniatura);
-    // Espera a frase terminar de aparecer antes de soltar a rolagem
-    await new Promise(r => setTimeout(r, 450));
+    if (leve) {
+        const ultimo = criarUltimo();
+        camada.append(ultimo);
+        subir(ultimo, { x: 0, y: 0, giro: GIRO_FINAL }, 1);
+        contar(1);
+        await espera(1200 + PAUSA - INTERVALO);
+        pulo.abort();
+        camada.classList.add('saindo');
+        cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
+        await expandirLeve(camada, ultimo);
+    } else {
+        // O último cartão é a página inteira, recortada e reduzida até a logo caber nele
+        const logo = document.querySelector('.marca').getBoundingClientRect().width;
+        const miniatura = largura * LARGURA_LOGO / logo;
+        const [l, a] = [largura / miniatura, altura / miniatura];
+        body.style.visibility = 'visible';
+        subir(body, { x: 0, y: 0, giro: GIRO_FINAL, escala: miniatura }, 1, curva => folha((tela.largura - l) / 2, (tela.altura - a) / 2, l, a, 24, curva));
+        contar(1);
+        await espera(1200 + PAUSA - INTERVALO);
+        pulo.abort();
+        camada.classList.add('saindo');
+        cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
+        body.getAnimations().forEach(animacao => animacao.cancel());
+        setTimeout(() => raiz.classList.add('revelando'), EXPANSAO * 0.45);
+        await expandir(largura, altura, miniatura);
+        // Espera a frase terminar de aparecer antes de soltar a rolagem
+        await new Promise(r => setTimeout(r, 450));
+    }
 
     camada.remove();
     raiz.classList.remove('entrando', 'revelando');
