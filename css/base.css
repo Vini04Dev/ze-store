@@ -134,7 +134,7 @@ h2 span {
     left: 50%;
     z-index: 20;
     display: grid;
-    grid-template-columns: 1fr 116px 1fr;
+    grid-template-columns: 1fr 98px 1fr;
     align-items: center;
     height: 58px;
     padding: 0 14px;
@@ -144,6 +144,7 @@ h2 span {
 
 .barra div {
     display: flex;
+    justify-content: space-between;
     gap: 4px;
 }
 
@@ -167,7 +168,6 @@ h2 span {
 
 .barra div:last-child {
     grid-column: 3;
-    justify-content: flex-end;
 }
 
 /* A logo mora no meio da barra. Na abertura ela é grande e entra na barra com a rolagem:
@@ -179,9 +179,9 @@ h2 span {
     top: 0;
     left: 50%;
     z-index: 21;
-    width: 72px;
+    width: 66px;
     aspect-ratio: 1474 / 1461;
-    transform: translate(-50%, calc(13px + var(--descida, 0px) * (1 - var(--entrou)))) scale(var(--escala));
+    transform: translate(-50%, calc(15px + var(--descida, 0px) * (1 - var(--entrou)))) scale(var(--escala));
     transform-origin: 50% 0;
 }
 
