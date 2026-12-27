@@ -31,13 +31,17 @@
     color: #45454a;
 }
 
-/* Cada cartão para um pouco à direita do anterior, deixando a borda da pilha à mostra */
+/* Cada cartão para um pouco à direita do anterior, deixando a borda da pilha à mostra.
+   Os limites em px evitam que, em telas grandes, as fotos cresçam muito além do tamanho real. */
 .combo {
+    --largo: min(84vw, 1640px);
+    --alto: min(74vh, 660px);
+    --borda: min(2vw, 30px);
     position: absolute;
-    top: calc(50% - 37vh + 35px);
-    left: calc(5vw + var(--i) * 2vw);
-    width: 84vw;
-    height: 74vh;
+    top: calc(50% - var(--alto) / 2 + 35px);
+    left: calc((100vw - var(--largo)) / 2 + (var(--i) - 1.5) * var(--borda));
+    width: var(--largo);
+    height: var(--alto);
     color: #fff;
     background: var(--cor);
     border-radius: 44px;
@@ -53,8 +57,8 @@
 
 .combo h3 {
     position: absolute;
-    top: 3.2vw;
-    left: 3.4vw;
+    top: min(3.2vw, 3.4rem);
+    left: min(3.4vw, 3.6rem);
     z-index: 3;
     max-width: 5em;
     font-size: clamp(2.8rem, 6.6vw, 6.6rem);
