@@ -23,12 +23,10 @@ export function iniciarVitrine(produtos) {
                 <a class="botao cheio" href="#catalogo" data-categoria="${c.categoria}">Ver ${c.categoria.toLowerCase()}</a>
             </div>
             <div class="cena-fotos">${c.fotos.map(foto).join('')}</div>
-        </div>`).join('')
-        + `<div class="filtros vidro" data-lente="lente-vitrine" role="group" aria-label="Categoria em destaque">${CENAS.map(c => `<button>${c.categoria}</button>`).join('')}</div>`;
+        </div>`).join('');
 
     const cenas = [...palco.querySelectorAll('.cena')];
     const palavras = [...palco.querySelectorAll('.palavras')];
-    const botoes = [...palco.querySelectorAll('.filtros button')];
     const percurso = () => secao.offsetHeight - palco.offsetHeight;
     let atual = -1;
     let tom = '';
@@ -38,7 +36,6 @@ export function iniciarVitrine(produtos) {
         const andou = Math.min(1, Math.max(0, -topo / percurso()));
         const indice = Math.min(CENAS.length - 1, Math.floor(andou * CENAS.length));
         palco.style.setProperty('--anda', andou.toFixed(4));
-        palco.style.setProperty('--parte', (andou * CENAS.length - indice).toFixed(3));
         const naTela = topo < innerHeight * 0.55 && topo > -secao.offsetHeight + innerHeight * 0.45;
         const novoTom = naTela ? CENAS[indice].categoria : '';
         if (novoTom !== tom) document.body.dataset.tom = tom = novoTom;
@@ -50,13 +47,8 @@ export function iniciarVitrine(produtos) {
             cena.inert = i !== atual;
         });
         palavras.forEach((p, i) => p.classList.toggle('atual', i === atual));
-        botoes.forEach((b, i) => b.setAttribute('aria-pressed', i === atual));
     }
 
-    botoes.forEach((botao, i) => botao.addEventListener('click', () => {
-        const inicio = secao.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: inicio + percurso() * (i + 0.5) / CENAS.length });
-    }));
     addEventListener('scroll', acompanhar, { passive: true });
     addEventListener('resize', acompanhar);
     acompanhar();
