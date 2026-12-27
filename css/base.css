@@ -192,16 +192,8 @@ h2 span {
     height: auto;
 }
 
-/* As três partes nas posições da logo original.
-   A coroa é branca: a sombra fina a separa do fundo claro. */
-.marca .ze {
-    z-index: 1;
-    top: 0;
-    left: 0;
-    width: 52.65%;
-    filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.75));
-}
-
+/* As três partes nas posições da logo original */
+.marca .ze { z-index: 1; top: 0; left: 0; width: 52.65%; }
 .marca .letras { top: 35.9%; left: 34.06%; width: 65.94%; }
 .marca .traco { top: 79.9%; left: 2.3%; width: 95.5%; }
 
