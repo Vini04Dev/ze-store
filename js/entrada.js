@@ -119,9 +119,12 @@ export async function mostrarEntrada(produtos) {
     camada.classList.add('saindo');
     cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
     body.getAnimations().forEach(animacao => animacao.cancel());
+    setTimeout(() => raiz.classList.add('revelando'), EXPANSAO * 0.45);
     await expandir(largura, altura);
+    // Espera os produtos terminarem de aparecer antes de soltar a rolagem
+    await new Promise(r => setTimeout(r, 450));
 
     camada.remove();
-    raiz.classList.remove('entrando');
+    raiz.classList.remove('entrando', 'revelando');
     body.removeAttribute('style');
 }

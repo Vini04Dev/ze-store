@@ -2,7 +2,7 @@
    A camada fica fora do body, porque o body inteiro vira o último cartão (js/entrada.js). */
 .entrando {
     overflow: hidden;
-    background: #fff;
+    background: #e4e4e8;
 }
 
 .entrando body {
@@ -10,9 +10,42 @@
     z-index: 2;
     height: 100vh;
     overflow: hidden;
-    background: var(--fundo);
+    background: #fff;
     visibility: hidden;
+    transition: background-color 0.9s;
 }
+
+/* O último cartão traz só a logo; o resto da página aparece durante a expansão */
+.entrando body::before,
+.entrando .barra,
+.entrando .abrir-carrinho,
+.entrando .flutuante,
+.entrando .chamada {
+    opacity: 0;
+    transition: opacity 0.7s, scale 1.1s var(--curva), translate 1.1s var(--curva);
+}
+
+.entrando .flutuante { scale: 0.5; }
+.entrando .chamada { translate: 0 40px; }
+
+.entrando .marca {
+    translate: 0 7.5vh;
+    transition: translate 1.1s var(--curva);
+}
+
+.revelando body { background: var(--fundo); }
+
+.revelando body::before,
+.revelando .barra,
+.revelando .abrir-carrinho,
+.revelando .flutuante,
+.revelando .chamada {
+    opacity: 1;
+    scale: none;
+    translate: none;
+}
+
+.revelando .marca { translate: none; }
 
 .entrada {
     --alto: min(56vh, 580px);
