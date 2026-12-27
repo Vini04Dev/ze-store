@@ -11,10 +11,10 @@ This is a demo: products, prices and reviews are samples, and nothing is for sal
 - **Catalog** with 20 products, filtered by category and sorted by price or rating
 - **Product page** with installments, quantity and related products
 - **Shopping cart** that keeps its items in the browser and stays in sync between open tabs
-- **Entrance** where product cards rise into a stack and the last one, the page itself, bends and expands to fill the screen. A click, key or scroll skips it, and it doesn't play with reduced motion on
+- **Entrance** where product cards rise into a stack and the last one, which carries the logo and is the page itself, bends and expands to fill the screen. A click, key or scroll skips it, and it doesn't play with reduced motion on
 - **Opening driven by scroll**: the logo shrinks into the floating bar while the products drift away, and scrolling back reverses it
 - **Showcase** that goes through clothing, electronics and jewelry as the page scrolls, with a link to each filtered category
-- **Product wheel** with the best-rated items: scrolling turns it, and the one in front shows its name, rating and price in the center
+- **Horizontal section** with four ready-made sets: the page keeps scrolling down while the cards move sideways, and one button adds the whole set to the cart
 - **Liquid glass** on the bar and buttons: a displacement map bends what passes behind the edges. It works in Chromium browsers; the others show a plain blur
 
 ## Running
@@ -38,7 +38,7 @@ Then open http://localhost:5080.
 | `js/produtos.js` | Loads the products and builds the cards |
 | `js/carrinho.js` | Shopping cart |
 | `js/entrada.js` | Entrance with the card stack |
-| `js/abertura.js`, `js/vitrine.js`, `js/roda.js` | Scroll-driven opening, showcase and product wheel |
+| `js/abertura.js`, `js/vitrine.js`, `js/combinacoes.js` | Scroll-driven opening, showcase and horizontal section |
 | `js/catalogo.js`, `js/avaliacoes.js` | Filters and reviews |
 | `js/faixa.js`, `js/sobre.js` | Moving strip, About section and closing call |
 | `js/vidro.js` | Glass effect |
