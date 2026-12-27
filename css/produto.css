@@ -105,6 +105,13 @@
 }
 
 @media (max-width: 820px) {
-    .produto { grid-template-columns: 1fr; }
-    .produto .foto { height: 46svh; }
+    .produto { grid-template-columns: 1fr; gap: 1.6rem; min-height: 0; padding-top: 82px; }
+    .produto .foto { height: 44svh; padding: 1.8rem; border-radius: 28px; }
+    .ficha h1 { font-size: clamp(1.7rem, 7.6vw, 2.8rem); }
+    .compra { margin: 1.2rem 0; padding: 1.2rem; border-radius: 24px; }
+    .compra .precos strong { font-size: 2.2rem; }
+    .compra > div:last-child { flex-wrap: nowrap; }
+    .compra .quantidade button { width: 40px; }
+    .compra .botao { padding: 0 14px; }
+    #relacionados { padding-block: 2rem 4rem; }
 }

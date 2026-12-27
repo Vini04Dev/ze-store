@@ -94,7 +94,9 @@
 .cena.atual img:nth-child(3) { transform: rotate(8deg); }
 
 @media (max-width: 820px) {
-    .cena { grid-template-columns: 1fr; align-content: center; }
-    .cena-fotos { height: 40svh; order: -1; }
+    .vitrine-palco { min-height: 0; }
+    .cena { grid-template-columns: 1fr; align-content: center; gap: 1.6rem; padding-block: 74px 70px; }
+    .cena-fotos { height: 38svh; order: -1; }
+    .cena p { margin: 0.8rem 0 1.3rem; font-size: 1rem; }
     .palavras { font-size: 14svh; }
 }
