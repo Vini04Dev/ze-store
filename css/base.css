@@ -84,7 +84,7 @@ h2 span {
     padding-inline: var(--margem);
 }
 
-/* Vidro: desfoque em todo lugar; o js/vidro.js curva a borda onde o navegador permite */
+/* Vidro: desfoque em qualquer navegador; onde dá, o js/vidro.js também curva a borda */
 .vidro {
     background: rgba(255, 255, 255, 0.42);
     -webkit-backdrop-filter: blur(16px) saturate(1.6);
@@ -192,9 +192,16 @@ h2 span {
     height: auto;
 }
 
-/* Mesmas posições da logo original */
-/* A coroa é branca: a sombra fina a separa do fundo claro */
-.marca .ze { z-index: 1; top: 0; left: 0; width: 52.65%; filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.75)); }
+/* As três partes nas posições da logo original.
+   A coroa é branca: a sombra fina a separa do fundo claro. */
+.marca .ze {
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 52.65%;
+    filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.75));
+}
+
 .marca .letras { top: 35.9%; left: 34.06%; width: 65.94%; }
 .marca .traco { top: 79.9%; left: 2.3%; width: 95.5%; }
 

@@ -88,7 +88,7 @@
 /* Sobre: a página escurece e as frases acendem com a rolagem */
 #sobre {
     color: #fff;
-    background: radial-gradient(50% 55% at 22% 45%, #35302b, transparent 75%), #0c0c0d;
+    background: radial-gradient(50% 55% at 22% 45%, #35302b, transparent 75%), var(--tinta);
     clip-path: inset(0 calc((1 - var(--abre, 1)) * 9vw) 0 round 48px 48px 0 0);
 }
 
@@ -123,7 +123,7 @@
 
 mark {
     padding: 0 0.35em 0.06em;
-    color: #0c0c0d;
+    color: var(--tinta);
     background: #f3b98a;
     border-radius: 0.35em;
     white-space: nowrap;
@@ -135,7 +135,7 @@ mark {
     place-items: center;
     padding: 7rem 0 6rem;
     color: #fff;
-    background: #0c0c0d;
+    background: var(--tinta);
 }
 
 .selo-giro {
@@ -171,14 +171,14 @@ mark {
 }
 
 .selo-giro .botao {
-    color: #0c0c0d;
+    color: var(--tinta);
     background: #fff;
 }
 
 footer {
     padding-block: 4rem 2rem;
     color: #a5a5ab;
-    background: #0c0c0d;
+    background: var(--tinta);
 }
 
 footer .colunas {

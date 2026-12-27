@@ -58,7 +58,6 @@
     transition: opacity 0.45s, transform 0.8s var(--curva);
 }
 
-
 .cena h2 span {
     display: block;
 }

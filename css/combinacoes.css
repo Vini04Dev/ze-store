@@ -48,7 +48,7 @@
 }
 
 .combo.claro {
-    color: #0c0c0d;
+    color: var(--tinta);
 }
 
 .combo h3 {
