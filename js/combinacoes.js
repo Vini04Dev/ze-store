@@ -1,31 +1,22 @@
 // Combinações: enquanto a página desce, o trilho anda para o lado; depois a rolagem volta ao normal.
-import { reais } from './produtos.js';
-import { adicionar } from './carrinho.js';
 
 const COMBINACOES = [
     { titulo: 'viajar', cor: '#e2a05f', claro: true, ids: [1, 3, 9] },
     { titulo: 'jogar', cor: '#4564dd', ids: [14, 12, 11] },
     { titulo: 'presentear', cor: '#141416', ids: [5, 6, 7] },
-    { titulo: 'dias frios', cor: '#35503f', ids: [15, 16, 4] },
+    { titulo: 'os dias frios', cor: '#35503f', ids: [15, 16, 4] },
 ];
 
 export function iniciarCombinacoes(produtos) {
     const secao = document.getElementById('combinacoes');
     const trilho = secao.querySelector('.combinacoes-trilho');
 
-    trilho.insertAdjacentHTML('beforeend', COMBINACOES.map(({ titulo, cor, claro, ids }) => {
-        const lista = ids.map(id => produtos.find(p => p.id === id));
-        const total = lista.reduce((soma, p) => soma + p.preco, 0);
-        return `
-            <article class="combo ${claro ? 'claro' : ''}" style="--cor: ${cor}">
-                <div class="combo-texto">
-                    <h3>Para <span>${titulo}</span></h3>
-                    <ul>${lista.map(p => `<li><a href="produto.html?id=${p.id}">${p.nome}</a></li>`).join('')}</ul>
-                    <button class="botao" data-ids="${ids}">Levar tudo por ${reais(total)}</button>
-                </div>
-                ${lista.map(p => `<img src="${p.foto}" alt="">`).join('')}
-            </article>`;
-    }).join(''));
+    trilho.insertAdjacentHTML('beforeend', COMBINACOES.map(({ titulo, cor, claro, ids }) => `
+        <article class="combo ${claro ? 'claro' : ''}" style="--cor: ${cor}">
+            <h3>Para <span>${titulo}</span></h3>
+            ${ids.map(id => produtos.find(p => p.id === id)).map(p => `
+            <a href="produto.html?id=${p.id}" aria-label="${p.nome}"><img src="${p.foto}" alt=""></a>`).join('')}
+        </article>`).join(''));
 
     const cartoes = [...trilho.querySelectorAll('.combo')];
     const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,11 +49,6 @@ export function iniciarCombinacoes(produtos) {
         rodando = true;
         requestAnimationFrame(quadro);
     }
-
-    trilho.addEventListener('click', ({ target }) => {
-        const { ids } = target.closest('button')?.dataset ?? {};
-        if (ids) adicionar(ids.split(','));
-    });
 
     // Pelo teclado, leva a página até o cartão que recebeu o foco
     trilho.addEventListener('focusin', ({ target }) => {

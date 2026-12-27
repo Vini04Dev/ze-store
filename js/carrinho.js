@@ -71,9 +71,8 @@ function mudar(id, quantidade) {
     mostrar();
 }
 
-// Um produto ou vários de uma vez, como nas combinações
-export function adicionar(ids, quantidade = 1) {
-    [ids].flat().forEach(id => mudar(id, (itens[id] ?? 0) + quantidade));
+export function adicionar(id, quantidade) {
+    mudar(id, (itens[id] ?? 0) + quantidade);
     abrir.classList.add('pulo');
     painel.showModal();
 }
