@@ -1,8 +1,9 @@
 // O que as animações ligadas à rolagem têm em comum.
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Celulares e tablets recebem animações mais leves; o CSS usa a mesma condição
-export const leve = matchMedia('(hover: none), (max-width: 820px)').matches;
+// Aparelhos de toque recebem animações mais leves; o CSS usa a mesma condição.
+// A largura não conta: uma janela estreita no computador tem as animações completas.
+export const leve = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 // Tamanho da tela. No celular a altura é a menor, com as barras do navegador abertas,
 // para nada pular quando elas somem durante a rolagem.
