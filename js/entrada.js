@@ -1,4 +1,6 @@
 // Entrada da loja: os produtos sobem e se empilham, e o último cartão expande até virar a página.
+import { limitar } from './rolagem.js';
+
 const CARTOES = [
     { id: 1, cor: '#e2a05f', x: -22, y: 10, giro: -5 },
     { id: 14, cor: '#4564dd', x: 20, y: -12, giro: 5 },
@@ -8,9 +10,13 @@ const CARTOES = [
     { id: 12, cor: '#dfb94a', x: 10, y: 14, giro: 3 },
     { id: 16, cor: '#c4c8d2', x: -12, y: -8, giro: -4 },
 ];
+
+// Em milissegundos: entre um cartão e outro, com a pilha pronta e durante a expansão
 const INTERVALO = 240;
 const PAUSA = 550;
 const EXPANSAO = 1500;
+
+// Escala da página enquanto ela é o último cartão, e a inclinação dele em graus
 const MINIATURA = 0.62;
 const GIRO_FINAL = -2;
 
@@ -49,7 +55,7 @@ function expandir(largura, altura) {
     return new Promise(pronto => {
         const inicio = performance.now();
         requestAnimationFrame(function quadro(agora) {
-            const passou = Math.min(1, Math.max(0, (agora - inicio) / EXPANSAO));
+            const passou = limitar((agora - inicio) / EXPANSAO);
             const t = suave(passou);
             const escala = entre(MINIATURA, 1, t);
             const l = entre(largura, innerWidth, t) / escala;
@@ -84,6 +90,7 @@ export async function mostrarEntrada(produtos) {
         linha.style.transform = `scaleX(${parte})`;
     };
 
+    // Mesma altura do --alto no css/entrada.css
     const altura = Math.min(innerHeight * 0.56, innerWidth * 0.46, 580);
     const largura = altura * 0.8;
     const fotos = CARTOES.map(({ id }) => {

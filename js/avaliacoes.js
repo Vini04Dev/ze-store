@@ -1,4 +1,4 @@
-// Avaliações dos clientes.
+// Avaliações: exemplos de recados, cada um ligado a um produto pelo id.
 const AVALIACOES = [
     { cliente: 'Italo', produto: 3, nota: 5, texto: 'Jaqueta muito boa, tecido excelente e a modelagem é show demais!' },
     { cliente: 'Mariana', produto: 18, nota: 5, texto: 'Produto de altíssima qualidade! Super confortável e chegou antes do prazo.' },
@@ -29,8 +29,8 @@ export function iniciarAvaliacoes(produtos) {
         if (!sentido) return;
         const { scrollLeft, clientWidth, scrollWidth } = lista;
         const passo = lista.children[1].offsetLeft - lista.children[0].offsetLeft;
+        // Na ponta do carrossel, a seta leva para a outra ponta
         const noFim = sentido > 0 ? scrollLeft + clientWidth >= scrollWidth - 10 : scrollLeft < 10;
-        // Chegando ao fim, dá a volta
         const destino = noFim ? (sentido > 0 ? 0 : scrollWidth) : scrollLeft + passo * sentido;
         lista.scrollTo({ left: destino, behavior: 'smooth' });
     });

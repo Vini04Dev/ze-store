@@ -1,7 +1,8 @@
 // Vidro líquido: um mapa de deslocamento curva o que passa atrás da borda arredondada.
 // Só o Chromium aceita esse filtro; nos outros navegadores fica o desfoque do CSS.
+import { limitar } from './rolagem.js';
+
 const SVG = 'http://www.w3.org/2000/svg';
-const limitar = (valor, minimo, maximo) => Math.min(maximo, Math.max(minimo, valor));
 
 if (navigator.userAgentData?.brands.some(b => b.brand === 'Chromium')) {
     const filtros = document.createElementNS(SVG, 'svg');

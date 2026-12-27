@@ -1,10 +1,29 @@
 // Vitrine: a rolagem escolhe a categoria e move as palavras do fundo.
 import { reais } from './produtos.js';
+import { limitar } from './rolagem.js';
 
 const CENAS = [
-    { categoria: 'Roupas', titulo: 'Para vestir <span>todo dia.</span>', texto: 'Jaquetas, camisetas e mochilas que vão bem na rua, no trabalho e na viagem.', fotos: [3, 16, 1], palavras: ['Jaqueta Camiseta Mochila', 'Blusa Capa Algodão Fleece', 'Raglan Capuz Jaqueta', 'Mochila Camiseta Blusa'] },
-    { categoria: 'Eletrônicos', titulo: 'Seu setup <span>em outro nível.</span>', texto: 'Monitores, SSDs e HDs para jogar, trabalhar e guardar tudo.', fotos: [14, 12, 11], palavras: ['Monitor SSD Full HD', '144 Hz QLED 4 TB USB 3.0', 'Setup Monitor Gamer', 'SSD HD Externo Curvo'] },
-    { categoria: 'Joias', titulo: 'O detalhe <span>que faz o look.</span>', texto: 'Pulseiras, anéis e alianças para usar ou dar de presente.', fotos: [5, 6, 8], palavras: ['Pulseira Anel Aliança', 'Ouro Prata Rosé Brilho', 'Anel Pulseira Presente', 'Prata Aliança Ouro'] },
+    {
+        categoria: 'Roupas',
+        titulo: 'Para vestir <span>todo dia.</span>',
+        texto: 'Jaquetas, camisetas e mochilas que vão bem na rua, no trabalho e na viagem.',
+        fotos: [3, 16, 1],
+        palavras: ['Jaqueta Camiseta Mochila', 'Blusa Capa Algodão Fleece', 'Raglan Capuz Jaqueta', 'Mochila Camiseta Blusa'],
+    },
+    {
+        categoria: 'Eletrônicos',
+        titulo: 'Seu setup <span>em outro nível.</span>',
+        texto: 'Monitores, SSDs e HDs para jogar, trabalhar e guardar tudo.',
+        fotos: [14, 12, 11],
+        palavras: ['Monitor SSD Full HD', '144 Hz QLED 4 TB USB 3.0', 'Setup Monitor Gamer', 'SSD HD Externo Curvo'],
+    },
+    {
+        categoria: 'Joias',
+        titulo: 'O detalhe <span>que faz o look.</span>',
+        texto: 'Pulseiras, anéis e alianças para usar ou dar de presente.',
+        fotos: [5, 6, 8],
+        palavras: ['Pulseira Anel Aliança', 'Ouro Prata Rosé Brilho', 'Anel Pulseira Presente', 'Prata Aliança Ouro'],
+    },
 ];
 
 export function iniciarVitrine(produtos) {
@@ -33,7 +52,7 @@ export function iniciarVitrine(produtos) {
 
     function acompanhar() {
         const topo = secao.getBoundingClientRect().top;
-        const andou = Math.min(1, Math.max(0, -topo / percurso()));
+        const andou = limitar(-topo / percurso());
         const indice = Math.min(CENAS.length - 1, Math.floor(andou * CENAS.length));
         palco.style.setProperty('--anda', andou.toFixed(4));
         const naTela = topo < innerHeight * 0.55 && topo > -secao.offsetHeight + innerHeight * 0.45;
