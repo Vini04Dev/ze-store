@@ -8,7 +8,14 @@
     .palavras span { transform: none; }
     .combo { box-shadow: -12px 0 30px -14px rgba(0, 0, 0, 0.4); }
     .combo a { transform: rotate(var(--giro)); }
-    #sobre { clip-path: none; border-radius: 32px 32px 0 0; }
-    #sobre .ze { transform: none; }
+    /* O Sobre cresce por escala, no lugar do recorte */
+    #sobre {
+        clip-path: none;
+        border-radius: 32px 32px 0 0;
+        transform: scale(calc(0.84 + 0.16 * var(--abre, 1)));
+        transform-origin: top;
+        will-change: transform;
+    }
+    #sobre .ze { transform: translateY(calc((1 - var(--abre, 1)) * 4svh)) scale(calc(0.7 + 0.3 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -10deg)); }
     #carrinho { background: #f8f8f9; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
