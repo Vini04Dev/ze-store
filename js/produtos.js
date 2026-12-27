@@ -1,4 +1,4 @@
-// Produtos da loja e o que as páginas usam para mostrá-los.
+// Produtos: carrega a lista e monta as partes que aparecem em mais de uma página.
 const FOTOS = 'https://fakestoreapi.com/img/';
 
 export async function carregarProdutos() {

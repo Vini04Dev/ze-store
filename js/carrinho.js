@@ -2,7 +2,9 @@
 import { carregarProdutos, reais } from './produtos.js';
 
 const CHAVE = 'ze-store-carrinho';
-const MAXIMO = 10;
+
+// Unidades de um mesmo produto
+export const MAXIMO = 10;
 
 function ler() {
     try {
@@ -27,7 +29,6 @@ document.body.insertAdjacentHTML('beforeend', `
     </dialog>`);
 
 const abrir = document.querySelector('.abrir-carrinho');
-abrir.addEventListener('animationend', () => abrir.classList.remove('pulo'));
 const painel = document.getElementById('carrinho');
 const corpo = painel.querySelector('.carrinho-corpo');
 
@@ -64,11 +65,19 @@ function mostrar() {
         </div>`;
 }
 
+function guardar() {
+    localStorage.setItem(CHAVE, JSON.stringify(itens));
+    mostrar();
+}
+
 function mudar(id, quantidade) {
     if (quantidade > 0) itens[id] = Math.min(MAXIMO, quantidade);
     else delete itens[id];
-    localStorage.setItem(CHAVE, JSON.stringify(itens));
-    mostrar();
+    guardar();
+}
+
+function esvaziar() {
+    Object.keys(itens).forEach(id => delete itens[id]);
 }
 
 export function adicionar(id, quantidade) {
@@ -78,8 +87,8 @@ export function adicionar(id, quantidade) {
 }
 
 function finalizar() {
-    Object.keys(itens).forEach(id => delete itens[id]);
-    mudar();
+    esvaziar();
+    guardar();
     corpo.innerHTML = `
         <div class="recado">
             <p><strong>O pedido terminaria aqui.</strong> Esta é uma loja de demonstração: nada foi cobrado, e nenhum pedido foi enviado.</p>
@@ -87,13 +96,15 @@ function finalizar() {
         </div>`;
 }
 
+abrir.addEventListener('animationend', () => abrir.classList.remove('pulo'));
+
 abrir.addEventListener('click', () => {
+    // Troca o recado do pedido finalizado pela lista
     mostrar();
     painel.showModal();
 });
 
-painel.addEventListener('click', evento => {
-    const { target } = evento;
+painel.addEventListener('click', ({ target }) => {
     // Clique fora do painel, em um link ou em um botão de fechar
     if (target === painel || target.closest('.fechar, a')) painel.close();
     if (target.closest('.finalizar')) finalizar();
@@ -102,10 +113,10 @@ painel.addEventListener('click', evento => {
     if (target.closest('.remover')) mudar(id, 0);
 });
 
-// Outra aba mudou o carrinho
-window.addEventListener('storage', evento => {
-    if (evento.key !== CHAVE) return;
-    Object.keys(itens).forEach(id => delete itens[id]);
+// Acompanha o que mudar no carrinho em outra aba
+addEventListener('storage', ({ key }) => {
+    if (key !== CHAVE) return;
+    esvaziar();
     Object.assign(itens, ler());
     mostrar();
 });

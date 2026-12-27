@@ -1,6 +1,7 @@
 // Página de um produto: produto.html?id=3
-import { adicionar } from './carrinho.js';
+import { adicionar, MAXIMO } from './carrinho.js';
 import { carregarProdutos, cartao, nota, precos, reais, selo } from './produtos.js';
+import { limitar } from './rolagem.js';
 import './vidro.js';
 
 const PARCELAS = 12;
@@ -36,9 +37,9 @@ function mostrar(produto) {
         </div>`;
 
     const quantidade = area.querySelector('output');
-    area.querySelector('.quantidade').addEventListener('click', evento => {
-        const soma = Number(evento.target.dataset.soma ?? 0);
-        quantidade.value = Math.min(10, Math.max(1, Number(quantidade.value) + soma));
+    area.querySelector('.quantidade').addEventListener('click', ({ target }) => {
+        const soma = Number(target.dataset.soma ?? 0);
+        quantidade.value = limitar(Number(quantidade.value) + soma, 1, MAXIMO);
     });
     area.querySelector('#adicionar').addEventListener('click', () => adicionar(produto.id, Number(quantidade.value)));
 }
