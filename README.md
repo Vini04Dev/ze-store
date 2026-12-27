@@ -14,7 +14,7 @@ This is a demo: products, prices and reviews are samples, and nothing is for sal
 - **Entrance** where product cards rise into a stack and the last one, which carries the logo and is the page itself, bends and expands to fill the screen. A click, key or scroll skips it, and it doesn't play with reduced motion on
 - **Opening driven by scroll**: the logo shrinks into the floating bar while the products drift away, and scrolling back reverses it
 - **Showcase** that goes through clothing, electronics and jewelry as the page scrolls, with a link to each filtered category
-- **Horizontal section** with four ready-made sets: the page keeps scrolling down while the cards move sideways, and one button adds the whole set to the cart
+- **Horizontal section** with four ready-made sets: the page keeps scrolling down while the cards slide in from the side and stack on top of each other
 - **Liquid glass** on the bar and buttons: a displacement map bends what passes behind the edges. It works in Chromium browsers; the others show a plain blur
 
 ## Running

@@ -1,5 +1,5 @@
-/* Combinações: a página continua descendo, mas o trilho anda para o lado.
-   A altura da seção vem do js/combinacoes.js, conforme o comprimento do trilho. */
+/* Combinações: a página continua descendo, mas os cartões entram pelo lado e se empilham.
+   --longe e --coberto vêm do js/combinacoes.js. */
 .combinacoes-palco {
     position: sticky;
     top: 0;
@@ -8,43 +8,43 @@
     overflow: clip;
 }
 
-.combinacoes-trilho {
-    display: flex;
-    align-items: center;
-    gap: 2.5vw;
-    width: max-content;
-    height: 100%;
-    padding: 70px var(--margem) 0;
-    will-change: transform;
+.combinacoes-palco header {
+    position: absolute;
+    top: 54%;
+    left: var(--margem);
+    transform: translateY(-50%);
 }
 
-.combinacoes-trilho header {
-    width: min(48vw, 760px);
-}
-
-.combinacoes-trilho header h2 {
+.combinacoes-palco header h2 {
     font-size: clamp(3rem, 7.4vw, 7rem);
 }
 
-.combinacoes-trilho header h2 span {
+.combinacoes-palco header h2 span {
     display: block;
 }
 
-.combinacoes-trilho header p {
-    max-width: 28ch;
+.combinacoes-palco header p {
+    max-width: 24ch;
     margin-top: 1.6rem;
     font-size: 1.25rem;
     line-height: 1.45;
     color: #45454a;
 }
 
+/* Cada cartão para um pouco à direita do anterior, deixando a borda da pilha à mostra */
 .combo {
-    position: relative;
-    width: 82vw;
+    position: absolute;
+    top: calc(50% - 37vh + 35px);
+    left: calc(5vw + var(--i) * 2vw);
+    width: 84vw;
     height: 74vh;
     color: #fff;
     background: var(--cor);
     border-radius: 44px;
+    box-shadow: -30px 0 70px -20px rgba(0, 0, 0, 0.45);
+    transform: translateX(calc(var(--longe, 1) * 100vw)) rotate(calc(var(--longe, 1) * 5deg)) scale(calc(1 - var(--coberto, 0) * 0.07));
+    transform-origin: 0 50%;
+    will-change: transform;
 }
 
 .combo.claro {
@@ -57,7 +57,7 @@
     left: 3.4vw;
     z-index: 3;
     max-width: 5em;
-    font-size: clamp(3rem, 7.4vw, 7.2rem);
+    font-size: clamp(2.8rem, 6.6vw, 6.6rem);
     font-weight: 600;
     line-height: 0.96;
     letter-spacing: -0.055em;
@@ -72,7 +72,7 @@
 /* As fotos passam da borda do cartão e andam em velocidades diferentes */
 .combo a {
     position: absolute;
-    transform: translateX(calc(var(--longe, 0) * var(--fundura) * 1px)) rotate(calc(var(--longe, 0) * 9deg + var(--giro)));
+    transform: translateX(calc(var(--longe, 0) * var(--fundura) * 1px)) rotate(calc(var(--longe, 0) * 9deg + var(--giro))) scale(calc(1 - var(--coberto, 0) * 0.2));
 }
 
 .combo img {
@@ -92,8 +92,6 @@
 .combo a:nth-of-type(3) { --fundura: 480; --giro: -6deg; z-index: 2; left: 70%; top: 51%; width: 26%; height: 46%; }
 
 @media (max-width: 820px) {
-    .combinacoes-trilho header { width: 80vw; }
-    .combo { width: 86vw; }
     .combo a:nth-of-type(1) { left: 5%; top: 30%; width: 60%; height: 66%; }
     .combo a:nth-of-type(2) { left: 58%; top: 26%; width: 38%; height: 32%; }
     .combo a:nth-of-type(3) { left: 58%; top: 62%; width: 38%; height: 32%; }
