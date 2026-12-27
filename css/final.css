@@ -102,7 +102,7 @@
 }
 
 #sobre .ze {
-    width: min(100%, 56svh, 420px);
+    width: min(100%, 50svh, 360px);
     height: auto;
     margin-inline: auto;
     filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
@@ -229,7 +229,7 @@ footer a:hover {
     .avaliacao { gap: 1.8rem; min-height: 220px; padding: 1.5rem; }
     .avaliacao blockquote { font-size: 1.18rem; }
     #sobre .largura { grid-template-columns: 1fr; gap: 2.2rem; min-height: 0; padding-block: 6.5rem 4rem; }
-    #sobre .ze { width: min(54vw, 300px); margin-inline: 0; }
+    #sobre .ze { width: min(46vw, 260px); margin-inline: 0; }
     .frases p { margin-top: 1.2rem; font-size: 1.3rem; }
     #convite { padding: 3rem 0; }
     .selo-giro { gap: 1.4rem; }
