@@ -1,0 +1,225 @@
+/* Avaliações, sobre e rodapé. */
+#avaliacoes {
+    padding-block: 7rem 8rem;
+}
+
+.avaliacoes-topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.setas {
+    display: flex;
+    gap: 8px;
+}
+
+.setas button {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+    line-height: 1;
+    border-radius: 50%;
+    transition: background 0.3s, color 0.3s;
+}
+
+.setas button:hover {
+    color: #fff;
+    background: var(--tinta);
+}
+
+.carrossel {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 3rem;
+    margin-inline: calc(var(--margem) * -1);
+    padding: 0 var(--margem) 2rem;
+    overflow-x: auto;
+    scroll-padding-inline: var(--margem);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.avaliacao {
+    display: flex;
+    flex: 0 0 min(430px, 84vw);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 270px;
+    padding: 2rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
+    border-radius: 28px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 10px 30px -18px rgba(0, 0, 0, 0.25);
+    scroll-snap-align: start;
+}
+
+.avaliacao blockquote {
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.035em;
+}
+
+.avaliacao figcaption {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.avaliacao img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.avaliacao a {
+    color: var(--suave);
+}
+
+.avaliacao a:hover {
+    text-decoration: underline;
+}
+
+/* Sobre: a página escurece e as frases acendem com a rolagem */
+#sobre {
+    color: #fff;
+    background: radial-gradient(50% 55% at 22% 45%, #35302b, transparent 75%), var(--tinta);
+    clip-path: inset(0 calc((1 - var(--abre, 1)) * 9vw) 0 round 48px 48px 0 0);
+}
+
+#sobre .largura {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    align-items: center;
+    gap: 6vw;
+    min-height: 100vh;
+    padding-block: 8rem;
+}
+
+#sobre .ze {
+    width: min(100%, 62vh);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
+    transform: translateY(calc((1 - var(--abre, 1)) * 12vh)) scale(calc(0.8 + 0.2 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -8deg));
+}
+
+.frases p {
+    margin-top: 1.6rem;
+    font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+}
+
+.frases p > * {
+    opacity: clamp(0.16, (var(--acesa, 1) * 1.2 - var(--n, 0)) * 6, 1);
+}
+
+mark {
+    padding: 0 0.35em 0.06em;
+    color: var(--tinta);
+    background: #f3b98a;
+    border-radius: 0.35em;
+    white-space: nowrap;
+}
+
+/* Convite final, com as categorias girando em volta */
+#convite {
+    display: grid;
+    place-items: center;
+    padding: 7rem 0 6rem;
+    color: #fff;
+    background: var(--tinta);
+}
+
+.selo-giro {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2rem;
+    width: min(680px, 92vw);
+    aspect-ratio: 1;
+    text-align: center;
+}
+
+.selo-giro svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(calc(var(--giro, 0) * 1deg));
+}
+
+.selo-giro text {
+    font-size: 23px;
+    white-space: pre;
+    fill: #a5a5ab;
+}
+
+.selo-giro h2 {
+    max-width: 11ch;
+    font-size: clamp(2rem, 3.8vw, 3.3rem);
+}
+
+.selo-giro h2 span {
+    display: block;
+}
+
+.selo-giro .botao {
+    color: var(--tinta);
+    background: #fff;
+}
+
+footer {
+    padding-block: 4rem 2rem;
+    color: #a5a5ab;
+    background: var(--tinta);
+}
+
+footer .colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+footer strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+footer nav a {
+    display: block;
+}
+
+/* Nome da loja de ponta a ponta */
+footer .nome {
+    margin-left: -0.05em;
+    font-size: min(26vw, 24.9rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+    color: #fff;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+.demonstracao {
+    margin-top: 4rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 820px) {
+    #sobre .largura, footer .colunas { grid-template-columns: 1fr; }
+}

@@ -1,45 +1,45 @@
 flowchart TB
-    subgraph Usuario["👤 USUÁRIO"]
-        Browser["🌐 Navegador<br/>(Desktop / Mobile)"]
+    subgraph Usuario["Usuário"]
+        Browser["Navegador<br/>(Desktop / Mobile)"]
     end
 
-    subgraph AWS["☁️ AWS Cloud"]
-        
-        subgraph Frontend["📦 Frontend"]
+    subgraph AWS["AWS Cloud"]
+
+        subgraph Frontend["Frontend"]
             S3["Amazon S3<br/>Site Estático<br/>ze-store-frontend"]
             CloudFront["Amazon CloudFront<br/>CDN + HTTPS"]
         end
 
-        subgraph API["🔌 API Layer"]
+        subgraph API["API Layer"]
             APIGW["Amazon API Gateway<br/>REST API<br/>(ze-store-api)"]
         end
 
-        subgraph VPC["🔒 VPC (ze-store-vpc)<br/>10.0.0.0/16"]
-            subgraph PublicSubnets["🌍 Sub-redes Públicas (2 AZs)"]
+        subgraph VPC["VPC (ze-store-vpc)<br/>10.0.0.0/16"]
+            subgraph PublicSubnets["Sub-redes Públicas (2 AZs)"]
                 IGW["Internet Gateway<br/>(IGW)"]
                 Bastion["Bastion Host<br/>(opcional)"]
             end
 
-            subgraph PrivateSubnets["🔐 Sub-redes Privadas (2 AZs)"]
+            subgraph PrivateSubnets["Sub-redes Privadas (2 AZs)"]
                 Lambda["AWS Lambda<br/>ze-store-api<br/>Node.js 24.x"]
             end
 
-            subgraph NAT["🔄 NAT Services"]
+            subgraph NAT["NAT Services"]
                 NATGW["NAT Gateway<br/>(1 AZ)"]
             end
 
-            subgraph Endpoints["📡 VPC Endpoints"]
+            subgraph Endpoints["VPC Endpoints"]
                 DynamoDBEndpoint["VPC Endpoint<br/>DynamoDB (Gateway)"]
             end
         end
 
-        subgraph Services["⚙️ Serviços Gerenciados"]
+        subgraph Services["Serviços Gerenciados"]
             DynamoDB[("Amazon DynamoDB<br/>Tabela: Products<br/>Cache + Persistência")]
             IAM["AWS IAM<br/>LabRole"]
             CloudWatch["Amazon CloudWatch<br/>Logs & Monitoramento"]
         end
 
-        subgraph External["🌐 APIs Externas"]
+        subgraph External["APIs Externas"]
             FakeStoreAPI["FakeStore API<br/>https://fakestoreapi.com"]
             ExchangeAPI["AwesomeAPI<br/>Taxa de Câmbio USD/BRL"]
         end
@@ -74,7 +74,7 @@ flowchart TB
     classDef vpc fill:#e6ffe6,stroke:#009900,stroke-width:2px
     classDef service fill:#fff3e6,stroke:#ff9900,stroke-width:2px
     classDef external fill:#f0e6ff,stroke:#6600cc,stroke-width:2px
-    
+
     class S3,CloudFront frontend
     class VPC,PublicSubnets,PrivateSubnets,IGW,NATGW,Bastion,Lambda vpc
     class APIGW,DynamoDB,IAM,CloudWatch service

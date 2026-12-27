@@ -1,0 +1,27 @@
+/* Abertura: só a logo e a frase.
+   --p vai de 0 a 1 com a rolagem; voltar a página desfaz o caminho. */
+#inicio {
+    height: 118vh;
+}
+
+.palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* A frase acompanha a base da logo, que tem o centro a 44,5% da altura (js/abertura.js) */
+.palco h1 {
+    position: absolute;
+    top: calc(44.5vh + min(60vh, 44vw) / 2 + 4vh);
+    left: 50%;
+    width: min(90vw, 22em);
+    font-size: clamp(1.4rem, 2.3vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+    opacity: calc(1 - var(--p, 0) * 2.4);
+    transform: translateX(-50%);
+}

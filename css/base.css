@@ -1,0 +1,228 @@
+/* Base: cores, vidro, botões e a barra suspensa. */
+@property --tom { syntax: '<color>'; inherits: true; initial-value: #b9bcc4; }
+
+:root {
+    --fundo: #f3f3f4;
+    --tinta: #0c0c0d;
+    --suave: #6a6a70;
+    --linha: rgba(12, 12, 13, 0.1);
+    --curva: cubic-bezier(0.2, 0.75, 0.2, 1);
+    --margem: max(2rem, (100vw - 1320px) / 2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* O tom do ambiente muda conforme a categoria que está na tela */
+body {
+    font: 400 1rem/1.6 'Poppins', system-ui, sans-serif;
+    color: var(--tinta);
+    background: var(--fundo);
+    overflow-x: clip;
+    transition: --tom 1s ease;
+}
+
+body[data-tom='Roupas'] { --tom: #d0a272; }
+body[data-tom='Eletrônicos'] { --tom: #6f8fe8; }
+body[data-tom='Joias'] { --tom: #dfb94a; }
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(45% 50% at 78% 30%, color-mix(in srgb, var(--tom) 42%, transparent), transparent 75%),
+        radial-gradient(40% 45% at 15% 80%, color-mix(in srgb, var(--tom) 26%, transparent), transparent 75%);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+h2 {
+    font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    word-spacing: 0.05em;
+    text-wrap: balance;
+}
+
+/* Segunda parte do título, mais leve */
+h2 span {
+    font-weight: 300;
+}
+
+.largura {
+    padding-inline: var(--margem);
+}
+
+/* Vidro: desfoque em qualquer navegador; onde dá, o js/vidro.js também curva a borda */
+.vidro {
+    background: rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: var(--lente,) blur(var(--fosco, 16px)) saturate(1.6);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+        inset 0 1px 1px #fff,
+        inset 0 -8px 18px -12px rgba(255, 255, 255, 0.9),
+        0 18px 40px -18px rgba(0, 0, 0, 0.3);
+}
+
+/* Sobre a parte escura o vidro clareia, para a logo e os links continuarem legíveis */
+.escuro .barra,
+.escuro .abrir-carrinho {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.barra,
+.abrir-carrinho {
+    transition: background 0.4s;
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-radius: 26px;
+    transition: transform 0.35s var(--curva);
+}
+
+.botao:hover { transform: scale(1.035); }
+.botao:active { transform: scale(0.97); }
+
+.cheio {
+    color: #fff;
+    background: var(--tinta);
+}
+
+/* Barra suspensa */
+.barra {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+    align-items: center;
+    width: max-content;
+    height: 58px;
+    padding: 0 14px;
+    border-radius: 29px;
+    transform: translateX(-50%);
+}
+
+.barra div {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.barra a {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.62;
+    transition: opacity 0.25s, background 0.4s;
+}
+
+.barra a:hover,
+.barra a.ativo {
+    opacity: 1;
+}
+
+.barra a.ativo {
+    background: rgba(12, 12, 13, 0.08);
+}
+
+.barra div:last-child {
+    grid-column: 3;
+}
+
+/* A logo mora no meio da barra. Na abertura ela é grande e entra na barra com a rolagem:
+   --entrou vai de 0 a 1 e é calculado no js/abertura.js. */
+.marca {
+    --entrou: 1;
+    --topo: 21px;
+    --escala: calc(1 + (var(--razao, 6) - 1) * (1 - var(--entrou)));
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 21;
+    width: 56px;
+    aspect-ratio: 1474 / 1461;
+    transform: translate(-50%, calc(var(--topo) + var(--descida, 0px) * (1 - var(--entrou)))) scale(var(--escala));
+    transform-origin: 50% 0;
+}
+
+.marca img {
+    position: absolute;
+    height: auto;
+}
+
+/* As três partes nas posições da logo original.
+   A coroa é branca: a sombra fina a separa do fundo claro. */
+.marca .ze {
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 52.65%;
+    filter: drop-shadow(0 0 0.35px rgba(0, 0, 0, 0.75));
+}
+
+.marca .letras { top: 35.9%; left: 34.06%; width: 65.94%; }
+.marca .traco { top: 79.9%; left: 2.3%; width: 95.5%; }
+
+.vazio {
+    grid-column: 1 / -1;
+    padding: 4rem 0;
+    text-align: center;
+    color: var(--suave);
+}
+
+@media (max-width: 960px) {
+    .barra a { padding: 6px 9px; font-size: 0.88rem; }
+}
+
+@media (max-width: 820px) {
+    :root { --margem: 1.2rem; }
+    .barra { width: calc(100% - 24px); padding: 0 18px; }
+    .barra a { padding: 6px 8px; font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before { transition: none !important; animation: none !important; }
+}

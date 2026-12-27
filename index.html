@@ -1,1244 +1,153 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Zé Store — Loja Online</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --bg-primary: #f5f5f5;
-  --glass-white: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-  --gray-100: #f8f8f8;
-  --gray-200: #eaeaea;
-  --gray-300: #d4d4d4;
-  --gray-500: #8a8a8a;
-  --gray-700: #3a3a3a;
-  --black: #121212;
-}
-
-body {
-  font-family: 'Poppins', system-ui, sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--black);
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
-
-/* HEADER */
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(245,245,245,0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,0.7);
-  padding: 0 2rem;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-}
-
-.header-logo-img {
-  height: 90px;
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.2s;
-}
-
-.header-logo-img:hover {
-  transform: scale(1.02);
-}
-
-.nav-links {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.nav-links a {
-  text-decoration: none;
-  padding: 8px 24px;
-  border-radius: 60px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--gray-500);
-  transition: all 0.2s;
-  background: transparent;
-  font-family: 'Poppins', sans-serif;
-}
-
-.nav-links a:hover {
-  background: white;
-  color: black;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-}
-
-.nav-links a.active {
-  background: white;
-  color: black;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-}
-
-/* BANNER SECTION */
-.banner-marquee {
-  width: calc(100% - 4rem);  /* menos largura para dar espaço nas laterais */
-  max-width: 1400px;
-  margin: 0 auto 3rem;
-  padding: 0;
-  padding-top: 85px;  /* espaço do header + um pouco mais */
-  background: transparent;  /* remove fundo escuro */
-}
-
-.banner-container {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  background: #1a1a1a;
-  border-radius: 24px;  /* bordas arredondadas */
-  aspect-ratio: 1000 / 500;  /* bem mais fino (280 de altura) */
-}
-
-.banner-track {
-  display: flex;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  height: 100%;
-  width: 100%;
-}
-
-.banner-slide {
-  flex: 0 0 100%;
-  position: relative;
-  height: 100%;
-  background: #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.banner-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.9s ease;
-}
-
-.banner-slide:hover img {
-  transform: scale(1.02);
-}
-
-/* SETAS SEM CÍRCULO */
-.banner-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  backdrop-filter: none;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: none;
-  font-size: 2.5rem;
-  font-weight: 300;
-  z-index: 20;
-  color: white;
-  transition: all 0.2s;
-  line-height: 1;
-  text-align: center;
-  padding: 0;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-}
-
-.banner-arrow:hover {
-  background: transparent;
-  transform: translateY(-50%) scale(1.1);
-  color: rgba(255,255,255,0.9);
-}
-
-.prev-arr { 
-  left: 20px; 
-}
-.next-arr { 
-  right: 20px; 
-}
-
-.dots {
-  position: absolute;
-  bottom: 14px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  z-index: 18;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  background: rgba(255,255,255,0.6);
-  border-radius: 20px;
-  transition: 0.2s;
-  cursor: pointer;
-  border: none;
-}
-
-.dot.active {
-  width: 24px;
-  background: white;
-}
-
-/* Responsivo para mobile */
-@media (max-width: 750px) {
-  .banner-marquee {
-    width: calc(100% - 2rem);
-    padding-top: 80px;
-  }
-  .banner-arrow {
-    font-size: 1.8rem;
-  }
-  .prev-arr { left: 12px; }
-  .next-arr { right: 12px; }
-  .dots {
-    bottom: 10px;
-    gap: 8px;
-  }
-  .dot {
-    width: 6px;
-    height: 6px;
-  }
-  .dot.active {
-    width: 18px;
-  }
-}
-
-/* CATALOG SECTION */
-.section-container {
-  max-width: 1280px;
-  margin: 0 auto 5rem;
-  padding: 0 2rem;
-}
-
-.section-head h2 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  font-family: 'Poppins', sans-serif;
-}
-
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 1.8rem;
-}
-
-.chip {
-  background: white;
-  border: 1px solid #e2e2e2;
-  padding: 0.5rem 1.2rem;
-  border-radius: 40px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #6b6b6b;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Poppins', sans-serif;
-}
-
-.chip.active, .chip:hover {
-  background: black;
-  color: white;
-  border-color: black;
-}
-
-/* GRID CARDS */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 24px;
-}
-
-.product-card {
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(16px);
-  border-radius: 28px;
-  border: 1px solid rgba(255,255,255,0.8);
-  overflow: hidden;
-  text-decoration: none;
-  color: #111;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,1);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.18);
-  background: rgba(255,255,255,0.75);
-}
-
-.card-img {
-  aspect-ratio: 1 / 1;
-  background: #ffffffcc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  position: relative;
-  z-index: 2;
-}
-
-.card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.35s;
-}
-
-.product-card:hover .card-img img {
-  transform: scale(1.05);
-}
-
-.card-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(0,0,0,0.75);
-  backdrop-filter: blur(12px);
-  padding: 4px 14px;
-  border-radius: 40px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: white;
-  letter-spacing: 0.5px;
-  z-index: 10;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.card-info {
-  padding: 1rem 1.2rem 1.3rem;
-  border-top: 1px solid rgba(255,255,255,0.7);
-}
-
-.card-cat {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #8f8f8f;
-  text-transform: uppercase;
-}
-
-.card-title {
-  font-weight: 600;
-  font-size: 0.85rem;
-  line-height: 1.35;
-  margin: 6px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 8px 0;
-}
-
-.price-current {
-  font-weight: 800;
-  font-size: 1.25rem;
-}
-
-.price-old {
-  font-size: 0.7rem;
-  text-decoration: line-through;
-  color: #9a9a9a;
-}
-
-.rating-mini {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.7rem;
-  color: #d4a017;
-}
-
-/* FEEDBACK CARROSSEL */
-.feedback-section {
-  max-width: 1280px;
-  margin: 0 auto 3rem;
-  padding: 0 2rem;
-}
-
-.feedback-header {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 2rem;
-}
-
-.feedback-header h2 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-.feedback-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, var(--gray-200), transparent);
-}
-
-.feedback-carousel-wrapper {
-  position: relative;
-}
-
-.feedback-carousel {
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.feedback-carousel::-webkit-scrollbar {
-  display: none;
-}
-
-.feedback-carousel.dragging {
-  cursor: grabbing;
-  scroll-behavior: auto;
-}
-
-.feedback-track {
-  display: flex;
-  gap: 24px;
-  padding: 8px 0;
-}
-
-.feedback-card {
-  flex: 0 0 calc((100% - 48px) / 3);
-  min-width: calc((100% - 48px) / 3);
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 28px;
-  padding: 1.8rem;
-  transition: all 0.3s;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
-}
-
-.feedback-card:hover {
-  transform: translateY(-4px);
-  background: rgba(255,255,255,0.75);
-  box-shadow: 0 20px 40px -12px rgba(0,0,0,0.12);
-}
-
-.feedback-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.feedback-stars {
-  color: #d4a017;
-  font-size: 0.85rem;
-  letter-spacing: -1px;
-}
-
-.feedback-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--gray-500);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-}
-
-.feedback-text {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--gray-700);
-  margin-bottom: 12px;
-  font-style: italic;
-}
-
-
-/* Setas laterais absolutas nos extremos */
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 60px;
-  background: white;
-  border: 1px solid var(--gray-200);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  transition: all 0.2s;
-  color: var(--gray-500);
-  z-index: 10;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.carousel-arrow:hover {
-  background: var(--black);
-  color: white;
-  border-color: var(--black);
-  transform: translateY(-50%) scale(1.05);
-}
-
-.carousel-arrow-left {
-  left: -22px;
-}
-
-.carousel-arrow-right {
-  right: -22px;
-}
-
-/* HERO LANDING (SOBRE) - distância reduzida */
-.hero-landing {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 3rem 2rem 0.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-landing::before {
-  content: '';
-  position: absolute;
-  width: 70vmax;
-  height: 70vmax;
-  background: radial-gradient(circle at 30% 40%, rgba(220,220,240,0.3) 0%, rgba(245,245,245,0) 70%);
-  border-radius: 50%;
-  top: -20%;
-  left: -30%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.logo-central {
-  position: relative;
-  z-index: 3;
-  margin-bottom: 1.5rem;
-}
-
-.logo-central img {
-  max-width: 380px;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.05));
-  transition: transform 0.3s;
-}
-
-.logo-central img:hover {
-  transform: scale(1.01);
-}
-
-.tagline-bold {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #1e1e1e;
-  letter-spacing: -0.3px;
-  margin-top: 0.5rem;
-  background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  max-width: 90%;
-}
-
-.pill-group {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 2rem 0 1rem;
-}
-
-.pill {
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.9);
-  padding: 0.6rem 1.6rem;
-  border-radius: 60px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #2c2c2c;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.02);
-  transition: all 0.25s ease;
-  cursor: default;
-}
-
-.pill:hover {
-  background: #000000;
-  color: white;
-  border-color: #000000;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
-
-/* TOAST */
-.toast-msg {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: rgba(20,20,20,0.9);
-  backdrop-filter: blur(20px);
-  padding: 12px 28px;
-  border-radius: 60px;
-  color: white;
-  font-size: 0.8rem;
-  font-weight: 500;
-  transition: transform 0.3s;
-  z-index: 2000;
-  pointer-events: none;
-  font-family: 'Poppins', sans-serif;
-}
-
-.toast-msg.show {
-  transform: translateX(-50%) translateY(0);
-}
-
-/* FOOTER */
-footer {
-  background: #111;
-  color: #ddd;
-  margin-top: 4rem;
-  padding: 3rem 2rem 2rem;
-}
-
-.footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 2.5rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  margin-bottom: 2rem;
-}
-
-.footer-logo-area {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-logo-img {
-  max-width: 180px;
-  height: auto;
-  opacity: 1;
-  margin-left: 50px;
-}
-
-.footer-tagline {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: rgba(255,255,255,0.8);
-  letter-spacing: -0.2px;
-}
-
-.footer-col h4 {
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  color: #aaa;
-  font-weight: 600;
-}
-
-.footer-col a {
-  display: block;
-  color: #b0b0b0;
-  text-decoration: none;
-  font-size: 0.8rem;
-  margin-bottom: 0.5rem;
-  transition: 0.2s;
-}
-
-.footer-col a:hover {
-  color: white;
-}
-
-.academic-glass {
-  background: rgba(255,255,255,0.06);
-  backdrop-filter: blur(16px);
-  border-radius: 28px;
-  padding: 1.5rem 2rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin: 2rem 0 1.5rem;
-  border: 1px solid rgba(255,255,255,0.12);
-}
-
-.ufla-badge {
-  height: 80px;
-  width: auto;
-  opacity: 0.9;
-}
-
-.acad-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.acad-label {
-  font-size: 1rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  opacity: 1;
-  font-weight: 700;
-  color: white;
-}
-
-.acad-name {
-  font-weight: 400;
-  font-size: 1rem;
-  color: white;
-  opacity: 0.85;
-}
-
-.acad-role {
-  font-size: 1rem;
-  opacity: 0.85;
-}
-
-.copyright {
-  font-size: 0.7rem;
-  opacity: 0.4;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 750px) {
-  .banner-container { aspect-ratio: 1000/500; }
-  .tagline-bold { font-size: 1.1rem; }
-  .logo-central img { max-width: 200px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
-  .header { padding: 0 1rem; }
-  .nav-links a { padding: 6px 12px; font-size: 0.7rem; }
-  .header-logo-img { height: 44px; }
-  .feedback-card { flex: 0 0 calc(100% - 24px); min-width: calc(100% - 24px); }
-  .feedback-track { gap: 16px; }
-  .carousel-arrow-left { left: -12px; width: 36px; height: 36px; }
-  .carousel-arrow-right { right: -12px; width: 36px; height: 36px; }
-  .carousel-arrow { font-size: 1.2rem; }
-}
-
-@media (max-width: 1024px) and (min-width: 751px) {
-  .feedback-card { flex: 0 0 calc((100% - 32px) / 2); min-width: calc((100% - 32px) / 2); }
-}
-
-@media (min-width: 1281px) {
-  .feedback-card { flex: 0 0 calc((100% - 48px) / 3); min-width: calc((100% - 48px) / 3); }
-}
-
-/* SOBRE SEÇÃO */
-.welcome-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--black);
-  margin: 0.5rem 0 1rem;
-  text-align: center;
-  letter-spacing: -0.3px;
-}
-
-.welcome-title strong {
-  font-weight: 800;
-  background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.description-text {
-  max-width: 750px;
-  margin: 0 auto 2rem;
-  text-align: center;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--gray-700);
-  background: rgba(245,245,245,0.6);
-  backdrop-filter: blur(8px);
-  padding: 1.2rem 1.8rem;
-  border-radius: 24px;
-  border: 1px solid rgba(255,255,255,0.7);
-}
-
-.tagline-bold {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #1e1e1e;
-  letter-spacing: -0.3px;
-  margin-bottom: 0.75rem;
-  background: linear-gradient(135deg, #1e1e1e, #4a4a4a);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* Responsividade */
-@media (max-width: 750px) {
-  .welcome-title {
-    font-size: 1rem;
-    margin: 0.25rem 0 0.75rem;
-  }
-  .description-text {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    padding: 1rem;
-    margin: 0 1rem 1.5rem;
-  }
-  .tagline-bold {
-    font-size: 1.1rem;
-  }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zé Store | Loja de variedades</title>
+    <meta name="description" content="Loja de variedades com roupas, eletrônicos e joias, de São Sebastião do Paraíso para o Brasil.">
+    <link rel="icon" href="img/ze.webp">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/entrada.css">
+    <link rel="stylesheet" href="css/abertura.css">
+    <link rel="stylesheet" href="css/faixa.css">
+    <link rel="stylesheet" href="css/vitrine.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/combinacoes.css">
+    <link rel="stylesheet" href="css/final.css">
+    <link rel="stylesheet" href="css/carrinho.css">
+    <script>
+        // A entrada só toca para quem chega na loja, não para quem volta de um produto ou abre uma seção
+        if (!location.hash && !document.referrer.startsWith(location.origin) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            history.scrollRestoration = 'manual';
+            document.documentElement.classList.add('entrando');
+            setTimeout(() => document.documentElement.classList.remove('entrando'), 9000);
+        }
+    </script>
+    <script type="module" src="js/loja.js"></script>
 </head>
 <body>
-
-<header class="header">
-  <img class="header-logo-img" src="logo_texto.png" alt="Zé Store" onerror="this.src='https://placehold.co/220x60?text=ZE+STORE'; this.style.height='52px';">
-  <div class="nav-links">
-    <a href="#banners" class="nav-link" data-section="banners">Início</a>
-    <a href="#catalogo" class="nav-link" data-section="catalogo">Produtos</a>
-    <a href="#feedback" class="nav-link" data-section="feedback">Avaliações</a>
-    <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
-    <a href="#contato" class="nav-link" data-section="contato">Contato</a>
-  </div>
-</header>
-
-<!-- BANNERS -->
-<div id="banners" class="banner-marquee">
-  <div class="banner-container">
-    <div class="banner-track" id="bannerTrack"></div>
-    <button class="banner-arrow prev-arr" id="prevBanner">❮</button>
-    <button class="banner-arrow next-arr" id="nextBanner">❯</button>
-    <div class="dots" id="bannerDots"></div>
-  </div>
-</div>
-
-<!-- CATÁLOGO -->
-<section id="catalogo">
-  <div class="section-container">
-    <div class="section-head">
-      <h2>Catálogo <span style="font-weight:400;">em destaque</span></h2>
-    </div>
-    <div class="filter-row" id="filterCats">
-      <button class="chip active" data-cat="all">Todos</button>
-      <button class="chip" data-cat="electronics">Eletrônicos</button>
-      <button class="chip" data-cat="clothing">Roupas</button>
-      <button class="chip" data-cat="jewelery">Joias</button>
-    </div>
-    <div class="filter-row" id="sortRow">
-      <button class="chip active" data-sort="default">Padrão</button>
-      <button class="chip" data-sort="price-asc">Menor preço</button>
-      <button class="chip" data-sort="price-desc">Maior preço</button>
-      <button class="chip" data-sort="rating">Melhor avaliação</button>
-    </div>
-    <div class="grid" id="productsGrid">
-      <div class="loader-grid" style="grid-column:1/-1; text-align:center;"><div style="width:32px;height:32px;border:2px solid #ccc;border-top-color:#333;border-radius:50%;animation:spin 1s infinite;margin:0 auto;"></div><p style="margin-top:12px;">carregando produtos...</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FEEDBACK CARROSSEL -->
-<section id="feedback" class="feedback-section">
-  <div class="feedback-header">
-    <h2>O que nossos <span style="font-weight:400;">clientes dizem</span></h2>
-    <div class="feedback-line"></div>
-  </div>
-  <div class="feedback-carousel-wrapper">
-    <button class="carousel-arrow carousel-arrow-left" id="prevFeedback">←</button>
-    <div class="feedback-carousel" id="feedbackCarousel">
-      <div class="feedback-track" id="feedbackTrack"></div>
-    </div>
-    <button class="carousel-arrow carousel-arrow-right" id="nextFeedback">→</button>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section id="sobre" class="hero-landing">
-  <div class="logo-central">
-    <img src="ze_store.png" alt="Zé Store Logo" onerror="this.src='https://placehold.co/280x280?text=ZE'">
-  </div>
-  
-  <div class="tagline-bold">De São Sebastião do Paraíso para o Brasil!</div>
-  
-  <div class="welcome-text">
-    Seja bem-vindo à <strong>Zé Store</strong>: Loja Online de Variedades
-  </div>
-  
-  <div class="description-text">
-    O seu destino para o melhor da moda masculina, feminina e os lançamentos em eletrônicos. 
-    Vamos começar a explorar! Se você busca as últimas tendências ou os clássicos, 
-    nós montamos uma coleção que fala com o seu estilo único. De camisetas marcantes aos
-    smartphones mais novos, além de acessórios que facilitam seu dia, 
-    nós temos tudo o que você precisa. Bem-vindo à família Zé Store.
-  </div>
-  
-  <div class="pill-group">
-    <span class="pill">Entrega Rápida</span>
-    <span class="pill">Segurança Total</span>
-    <span class="pill">30 dias para devolução</span>
-    <span class="pill">98% aprovação</span>
-  </div>
-</section>
-
-<footer id="contato">
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div class="footer-logo-area">
-        <img class="footer-logo-img" src="logo_branca.png" alt="Zé Store" onerror="this.style.display='none';">
-        <div class="footer-tagline">De São Sebastião do Paraíso para o Brasil!</div>
-      </div>
-      <div class="footer-col">
-        <h4>Atendimento</h4>
-        <a href="#">sergio.santos2@estudante.ufla.br</a>
-      </div>
-      <div class="footer-col">
-        <h4>Institucional</h4>
-        <a href="#">Política de privacidade</a>
-        <a href="#">Troca e devolução</a>
-      </div>
-    </div>
-
-    <div class="academic-glass">
-      <img class="ufla-badge" src="logo_ufla.png" alt="UFLA" onerror="this.outerHTML='<div style=\'background:transparent; padding:0; border-radius:0; font-size:14px; font-weight:600; color:white; opacity:0.7;\'>UFLA</div>'">
-      <div style="width:1px; height:40px; background:rgba(255,255,255,0.25);"></div>
-      <div class="acad-text">
-        <span class="acad-label">Fundamentos em Nuvem</span>
-        <span class="acad-name">Discente: Sergio Vinicius Santos</span>
-        <span class="acad-role">Docente: Rodrigo Aparecido</span>
-      </div>
-    </div>
-    <div class="copyright">
-      <span>© 2025 Zé Store — Todos os direitos reservados</span>
-    </div>
-  </div>
-</footer>
-
-<div id="globalToast" class="toast-msg">✔️ Adicionado ao carrinho</div>
-
-<script>
-// ========= HEADER ACTIVE LINK =========
-const sections = ['banners', 'catalogo', 'feedback', 'sobre', 'contato'];
-const navLinks = document.querySelectorAll('.nav-link');
-
-function setActiveLink(sectionId) {
-  navLinks.forEach(link => {
-    const hrefSection = link.getAttribute('href').substring(1);
-    if (hrefSection === sectionId) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
-}
-
-navLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const targetId = link.getAttribute('href').substring(1);
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveLink(targetId);
-    }
-  });
-});
-
-function updateActiveOnScroll() {
-  let current = '';
-  const scrollPos = window.scrollY + 120;
-  for (let sec of sections) {
-    const element = document.getElementById(sec);
-    if (element) {
-      const offsetTop = element.offsetTop;
-      const offsetBottom = offsetTop + element.offsetHeight;
-      if (scrollPos >= offsetTop && scrollPos < offsetBottom) {
-        current = sec;
-        break;
-      }
-    }
-  }
-  if (current) setActiveLink(current);
-}
-window.addEventListener('scroll', updateActiveOnScroll);
-
-// ========= BANNER ==========
-const bannersData = [
-  { img: "banner1.png" },
-  { img: "banner2.png" },
-  { img: "banner3.png" },
-  { img: "banner4.png" },
-  { img: "banner5.png" }
-];
-
-let currentSlide = 0;
-let autoInterval;
-const trackBanner = document.getElementById('bannerTrack');
-const dotsContainer = document.getElementById('bannerDots');
-
-function buildBanners() {
-  trackBanner.innerHTML = '';
-  bannersData.forEach((b, idx) => {
-    const slide = document.createElement('div');
-    slide.className = 'banner-slide';
-    slide.style.background = '#111';
-    slide.innerHTML = `<img src="${b.img}" alt="banner ${idx+1}" onerror="this.style.display='none'; this.parentElement.style.background='#222';">`;
-    trackBanner.appendChild(slide);
-  });
-  dotsContainer.innerHTML = '';
-  bannersData.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.classList.add('dot');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goToSlide(i));
-    dotsContainer.appendChild(dot);
-  });
-  updateSlide();
-}
-
-function updateSlide() {
-  trackBanner.style.transform = `translateX(-${currentSlide * 100}%)`;
-  document.querySelectorAll('.dot').forEach((dot, i) => {
-    dot.classList.toggle('active', i === currentSlide);
-  });
-}
-function goToSlide(index) { currentSlide = (index + bannersData.length) % bannersData.length; updateSlide(); resetAuto(); }
-function nextSlide() { goToSlide(currentSlide + 1); }
-function prevSlide() { goToSlide(currentSlide - 1); }
-function resetAuto() { if (autoInterval) clearInterval(autoInterval); autoInterval = setInterval(() => nextSlide(), 4000); }
-
-document.getElementById('prevBanner')?.addEventListener('click', prevSlide);
-document.getElementById('nextBanner')?.addEventListener('click', nextSlide);
-
-// ========= FEEDBACK CARROSSEL COM SCROLL E SETAS ==========
-const feedbacks = [
-  { name: "Italo", product: "Calça Sarja Reta Areia", stars: 5, text: "Calça muito boa, tecido excelente e a modelagem é show demais!" },
-  { name: "Mariana", product: "Tênis Casual Runner", stars: 5, text: "Produto de altíssima qualidade! Super confortável e chegou antes do prazo." },
-  { name: "Rafael", product: "Fone Bluetooth Pro", stars: 5, text: "Melhor fone que já tive. Bateria dura bastante e o som é incrível." },
-  { name: "Gabriella", product: "Bolsa de Couro", stars: 5, text: "Linda e super resistente. Vale cada centavo, recomendo demais!" },
-  { name: "Thiago", product: "Relógio Esportivo", stars: 4, text: "Ótimo custo-benefício. Funcionalidades incríveis e design bonito." },
-  { name: "Fernanda", product: "Vestido Floral", stars: 5, text: "Tecido maravilhoso, caimento perfeito. Já quero outro!" },
-  { name: "Lucas", product: "Mochila Executiva", stars: 5, text: "Muito espaçosa e elegante. Ideal para o dia a dia." },
-  { name: "Juliana", product: "Kit Skincare", stars: 5, text: "Minha pele nunca esteve tão boa! Produtos sensacionais." }
-];
-
-// Duplicar os feedbacks para efeito infinito (3x para transição suave)
-const infiniteFeedbacks = [...feedbacks, ...feedbacks, ...feedbacks];
-let currentIndex = feedbacks.length; // começa no primeiro original
-let visibleCount = 3;
-const feedbackTrack = document.getElementById('feedbackTrack');
-const feedbackCarousel = document.getElementById('feedbackCarousel');
-
-function updateVisibleCount() {
-  if (window.innerWidth <= 750) visibleCount = 1;
-  else if (window.innerWidth <= 1024) visibleCount = 2;
-  else visibleCount = 3;
-}
-
-function renderInfiniteCarousel() {
-  const endIndex = currentIndex + visibleCount;
-  const visibleItems = infiniteFeedbacks.slice(currentIndex, endIndex);
-  
-  feedbackTrack.innerHTML = visibleItems.map(f => `
-    <div class="feedback-card">
-      <div class="feedback-name">
-        ${f.name}
-        <span class="feedback-stars">${'★'.repeat(f.stars)}${'☆'.repeat(5-f.stars)}</span>
-      </div>
-      <div class="feedback-title">${f.product}</div>
-      <div class="feedback-text">“${f.text}”</div>
-    </div>
-  `).join('');
-}
-
-function moveFeedback(direction) {
-  // direction: 'next' ou 'prev'
-  if (direction === 'next') {
-    currentIndex++;
-  } else {
-    currentIndex--;
-  }
-  
-  renderInfiniteCarousel();
-  
-  // Loop infinito - resetar posição sem animação brusca
-  setTimeout(() => {
-    if (currentIndex >= feedbacks.length * 2) {
-      currentIndex = feedbacks.length;
-      renderInfiniteCarousel();
-    } else if (currentIndex <= 0) {
-      currentIndex = feedbacks.length;
-      renderInfiniteCarousel();
-    }
-  }, 50);
-}
-
-// Evento de scroll do mouse no carrossel
-feedbackCarousel?.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  if (e.deltaY > 0) {
-    // Scroll para baixo = próximo comentário
-    moveFeedback('next');
-  } else {
-    // Scroll para cima = comentário anterior
-    moveFeedback('prev');
-  }
-}, { passive: false });
-
-// Eventos das setas
-const prevFeedbackBtn = document.getElementById('prevFeedback');
-const nextFeedbackBtn = document.getElementById('nextFeedback');
-
-prevFeedbackBtn?.addEventListener('click', () => moveFeedback('prev'));
-nextFeedbackBtn?.addEventListener('click', () => moveFeedback('next'));
-
-// Inicializar
-updateVisibleCount();
-renderInfiniteCarousel();
-window.addEventListener('resize', () => {
-  updateVisibleCount();
-  renderInfiniteCarousel();
-});
-
-// ========= FAKE STORE API ==========
-let allProducts = [];
-let currentCategory = "all";
-let currentSort = "default";
-const categoryMapping = { "electronics":"Eletrônicos", "men's clothing":"Roupas", "women's clothing":"Roupas", "jewelery":"Joias" };
-const rate = 5.5;
-function formatPrice(usd) { return `R$ ${(usd * rate).toFixed(2).replace('.',',')}`; }
-function formatOld(usd) { return `R$ ${(usd * rate * 1.3).toFixed(2).replace('.',',')}`; }
-function getStars(r) { const full = Math.round(r); return `<span style="color:#d4a017;">${'★'.repeat(full)}${'☆'.repeat(5-full)}</span> <span style="font-size:0.7rem;">${r.toFixed(1)}</span>`; }
-
-function filterAndSort() {
-  let filtered = [...allProducts];
-  if (currentCategory !== 'all') {
-    if (currentCategory === 'clothing') filtered = filtered.filter(p => p.category.includes('clothing'));
-    else filtered = filtered.filter(p => p.category === currentCategory);
-  }
-  if (currentSort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
-  else if (currentSort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
-  else if (currentSort === 'rating') filtered.sort((a,b) => b.rating.rate - a.rating.rate);
-  else filtered.sort((a,b) => a.id - b.id);
-  return filtered;
-}
-
-function renderProducts() {
-  const grid = document.getElementById('productsGrid');
-  const items = filterAndSort();
-  if (!items.length) { grid.innerHTML = `<div class="loader-grid" style="grid-column:1/-1;"><p>✨ Nenhum produto encontrado.</p></div>`; return; }
-  grid.innerHTML = items.map(prod => {
-    let badge = null;
-    if (prod.rating.rate >= 4.5) badge = "TOP RATED";
-    else if (prod.price < 20) badge = "OFERTA";
-    const catDisplay = categoryMapping[prod.category] || prod.category;
-    return `
-      <a class="product-card" href="produto.html?id=${prod.id}">
-        <div class="card-img">
-          ${badge ? `<div class="card-badge">${badge}</div>` : ''}
-          <img src="${prod.image}" alt="${prod.title}" loading="lazy" onerror="this.src='https://placehold.co/300x300?text=Zé'">
+    <nav class="barra vidro" data-lente="lente-barra" aria-label="Principal">
+        <div>
+            <a href="#catalogo">Produtos</a>
+            <a href="#avaliacoes">Avaliações</a>
         </div>
-        <div class="card-info">
-          <div class="card-cat">${catDisplay}</div>
-          <div class="card-title">${prod.title.length > 50 ? prod.title.slice(0,50)+'…' : prod.title}</div>
-          <div class="price-row"><span class="price-current">${formatPrice(prod.price)}</span><span class="price-old">${formatOld(prod.price)}</span></div>
-          <div class="rating-mini">${getStars(prod.rating.rate)} • ${prod.rating.count}</div>
+        <div>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#contato">Contato</a>
         </div>
-      </a>
-    `;
-  }).join('');
-}
+    </nav>
+    <a class="marca" href="#inicio" aria-label="Zé Store, início">
+        <img class="ze" src="img/ze.webp" width="776" height="887" alt="">
+        <img class="letras" src="img/letras.webp" width="972" height="643" alt="">
+        <img class="traco" src="img/tinta.webp" width="1407" height="293" alt="">
+    </a>
 
-function initFilters() {
-  document.querySelectorAll('#filterCats .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#filterCats .chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentCategory = btn.getAttribute('data-cat');
-      renderProducts();
-    });
-  });
-  document.querySelectorAll('#sortRow .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#sortRow .chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentSort = btn.getAttribute('data-sort');
-      renderProducts();
-    });
-  });
-}
+    <main>
+        <section id="inicio">
+            <div class="palco">
+                <h1>Roupas, eletrônicos e joias em um lugar só.</h1>
+            </div>
+        </section>
 
-async function fetchProducts() {
-  try {
-    const res = await fetch('https://fakestoreapi.com/products');
-    allProducts = await res.json();
-    renderProducts();
-  } catch(e) { document.getElementById('productsGrid').innerHTML = '<div class="loader-grid"><p>⚠️ Erro ao carregar produtos.</p></div>'; }
-}
+        <section class="faixa" aria-label="Vantagens da loja">
+            <div>
+                <ul>
+                    <li><b>Frete</b> grátis</li>
+                    <li><b>12x</b> sem juros</li>
+                    <li><b>30 dias</b> para devolução</li>
+                    <li><b>Entrega</b> em todo o Brasil</li>
+                </ul>
+            </div>
+        </section>
 
-window.toastMessage = function(text) {
-  const toast = document.getElementById('globalToast');
-  toast.textContent = `✔️ ${text}`;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
-};
+        <section id="vitrine" aria-label="Destaques por categoria">
+            <div class="vitrine-palco"></div>
+        </section>
 
-// Inicialização
-buildBanners();
-resetAuto();
-initFilters();
-fetchProducts();
-renderAllFeedbacks();
-</script>
+        <section id="catalogo" class="largura">
+            <div class="catalogo-topo">
+                <h2>Catálogo</h2>
+                <div class="filtros vidro" data-grupo="categoria" role="group" aria-label="Categoria">
+                    <button data-valor="">Todos</button>
+                    <button data-valor="Roupas">Roupas</button>
+                    <button data-valor="Eletrônicos">Eletrônicos</button>
+                    <button data-valor="Joias">Joias</button>
+                </div>
+            </div>
+            <div class="ordem" data-grupo="ordem" role="group" aria-label="Ordem">
+                <button data-valor="padrao">Padrão</button>
+                <button data-valor="menor">Menor preço</button>
+                <button data-valor="maior">Maior preço</button>
+                <button data-valor="nota">Melhor avaliação</button>
+            </div>
+            <div class="grade" id="produtos"><p class="vazio">Carregando os produtos...</p></div>
+        </section>
+
+        <section id="combinacoes" aria-label="Combinações prontas">
+            <div class="combinacoes-palco">
+                <header>
+                    <h2>Já sai <span>combinado.</span></h2>
+                    <p>Produtos que vão bem juntos, para cada momento.</p>
+                </header>
+            </div>
+        </section>
+
+        <section id="avaliacoes" class="largura">
+            <div class="avaliacoes-topo">
+                <h2>O que nossos <span>clientes dizem</span></h2>
+                <div class="setas">
+                    <button class="vidro" data-sentido="-1" aria-label="Avaliações anteriores">‹</button>
+                    <button class="vidro" data-sentido="1" aria-label="Próximas avaliações">›</button>
+                </div>
+            </div>
+            <div class="carrossel" id="listaAvaliacoes" tabindex="0" aria-label="Avaliações"></div>
+        </section>
+
+        <section id="sobre">
+            <div class="largura">
+                <img class="ze" src="img/ze.webp" width="776" height="887" alt="Caricatura do Zé, de óculos escuros e sorriso aberto" loading="lazy">
+                <div class="frases">
+                    <h2>Bem-vindo <span>à Zé Store.</span></h2>
+                    <p>O seu destino para moda masculina, feminina e lançamentos em eletrônicos.</p>
+                    <p>Das últimas tendências aos clássicos, montamos uma coleção que fala com <mark>o seu estilo.</mark></p>
+                    <p>Nascida em São Sebastião do Paraíso, pronta para o <mark>Brasil inteiro.</mark></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="convite">
+            <div class="selo-giro">
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                    <path id="volta" d="M200 18a182 182 0 1 1 0 364a182 182 0 1 1 0-364" fill="none"/>
+                    <text><textPath href="#volta" textLength="1136">Roupas   ✳   Eletrônicos   ✳   Joias   ✳   Roupas   ✳   Eletrônicos   ✳   Joias   ✳   </textPath></text>
+                </svg>
+                <h2>De São Sebastião do Paraíso <span>para o Brasil!</span></h2>
+                <a class="botao" href="#catalogo" data-categoria="">Ver produtos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="largura">
+        <p class="nome" aria-hidden="true">Zé Store</p>
+        <div class="colunas">
+            <nav aria-label="Rodapé">
+                <strong>Loja</strong>
+                <a href="#catalogo">Produtos</a>
+                <a href="#avaliacoes">Avaliações</a>
+                <a href="#sobre">Sobre</a>
+            </nav>
+            <div>
+                <strong>Atendimento</strong>
+                <a href="mailto:sergio.santos2@estudante.ufla.br">sergio.santos2@estudante.ufla.br</a>
+            </div>
+            <div>
+                <strong>Sobre o projeto</strong>
+                Trabalho de Fundamentos em Nuvem, na UFLA, com o professor Rodrigo Aparecido. Feito por Sergio Vinicius Santos.
+            </div>
+        </div>
+        <p class="demonstracao">Loja de demonstração: os produtos, os preços e as avaliações são exemplos, e nada está à venda.</p>
+    </footer>
 </body>
 </html>
