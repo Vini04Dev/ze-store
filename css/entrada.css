@@ -19,14 +19,12 @@
 .entrando body::before,
 .entrando .barra,
 .entrando .abrir-carrinho,
-.entrando .flutuante,
-.entrando .chamada {
+.entrando .palco h1 {
     opacity: 0;
-    transition: opacity 0.7s, scale 1.1s var(--curva), translate 1.1s var(--curva);
+    transition: opacity 0.7s, translate 1.1s var(--curva);
 }
 
-.entrando .flutuante { scale: 0.5; }
-.entrando .chamada { translate: 0 40px; }
+.entrando .palco h1 { translate: 0 40px; }
 
 .entrando .marca {
     /* De 44,5% para o meio exato do cartão */
@@ -39,10 +37,8 @@
 .revelando body::before,
 .revelando .barra,
 .revelando .abrir-carrinho,
-.revelando .flutuante,
-.revelando .chamada {
+.revelando .palco h1 {
     opacity: 1;
-    scale: none;
     translate: none;
 }
 

@@ -121,7 +121,7 @@ export async function mostrarEntrada(produtos) {
     body.getAnimations().forEach(animacao => animacao.cancel());
     setTimeout(() => raiz.classList.add('revelando'), EXPANSAO * 0.45);
     await expandir(largura, altura);
-    // Espera os produtos terminarem de aparecer antes de soltar a rolagem
+    // Espera a frase terminar de aparecer antes de soltar a rolagem
     await new Promise(r => setTimeout(r, 450));
 
     camada.remove();

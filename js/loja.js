@@ -20,7 +20,7 @@ document.querySelectorAll('section[id], footer[id]').forEach(secao => observador
 
 try {
     const produtos = await carregarProdutos();
-    iniciarAbertura(produtos);
+    iniciarAbertura();
     iniciarVitrine(produtos);
     iniciarCatalogo(produtos);
     iniciarCombinacoes(produtos);

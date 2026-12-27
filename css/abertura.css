@@ -1,4 +1,4 @@
-/* Abertura: a logo no centro e os produtos flutuando em volta.
+/* Abertura: só a logo e a frase.
    --p vai de 0 a 1 com a rolagem; voltar a página desfaz o caminho. */
 #inicio {
     height: 118vh;
@@ -8,52 +8,20 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    min-height: 620px;
-    overflow: clip;
 }
 
-.flutuante {
-    --longe: calc(var(--p, 0) * var(--fundo-z) * 1vw);
+/* A frase acompanha a base da logo, que tem o centro a 44,5% da altura (js/abertura.js) */
+.palco h1 {
     position: absolute;
-    top: var(--y);
-    left: var(--x);
-    height: var(--h);
-    width: auto;
-    max-width: none;
-    opacity: calc(1.25 - var(--p, 0) * 1.25);
-    filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.22)) blur(var(--b, 0px));
-    transform:
-        translate(-50%, -50%)
-        translate(
-            calc(var(--lado) * var(--longe) + var(--mx, 0) * var(--fundo-z) * 0.6px),
-            calc(var(--p, 0) * var(--fundo-z) * -0.9vh + var(--my, 0) * var(--fundo-z) * 0.6px))
-        rotate(calc(var(--r) + var(--lado) * var(--p, 0) * 24deg))
-        scale(calc(1 + var(--p, 0) * var(--fundo-z) / 90));
-    will-change: transform, opacity;
-}
-
-.chamada {
-    position: absolute;
-    inset: auto 0 6vh;
-    z-index: 2;
-    text-align: center;
-    opacity: calc(1 - var(--p, 0) * 2.4);
-}
-
-.chamada h1 {
-    font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+    top: calc(44.5vh + min(60vh, 44vw) / 2 + 4vh);
+    left: 50%;
+    width: min(90vw, 22em);
+    font-size: clamp(1.4rem, 2.3vw, 2.2rem);
     font-weight: 600;
-    max-width: 27ch;
-    margin-inline: auto;
     line-height: 1.2;
+    letter-spacing: -0.045em;
+    text-align: center;
     text-wrap: balance;
-    letter-spacing: -0.04em;
-}
-
-.chamada p {
-    margin-top: 1.1rem;
-}
-
-.chamada .botao + .botao {
-    margin-left: 8px;
+    opacity: calc(1 - var(--p, 0) * 2.4);
+    transform: translateX(-50%);
 }
