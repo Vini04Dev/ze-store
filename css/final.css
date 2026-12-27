@@ -228,7 +228,7 @@ footer a:hover {
     .carrossel { gap: 0.8rem; margin-top: 1.8rem; }
     .avaliacao { gap: 1.8rem; min-height: 220px; padding: 1.5rem; }
     .avaliacao blockquote { font-size: 1.18rem; }
-    #sobre .largura { grid-template-columns: 1fr; gap: 2.2rem; align-content: center; padding-block: 6.5rem 4rem; }
+    #sobre .largura { grid-template-columns: 1fr; gap: 2.2rem; min-height: 0; padding-block: 6.5rem 4rem; }
     #sobre .ze { width: min(38vw, 220px); margin-inline: 0; }
     .frases p { margin-top: 1.2rem; font-size: 1.3rem; }
     #convite { padding: 3rem 0; }
