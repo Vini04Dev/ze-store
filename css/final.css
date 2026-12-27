@@ -102,7 +102,7 @@
 }
 
 #sobre .ze {
-    width: min(100%, 62vh);
+    width: min(100%, 56vh, 420px);
     height: auto;
     margin-inline: auto;
     filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
