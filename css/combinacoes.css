@@ -1,0 +1,115 @@
+/* Combinações: a página continua descendo, mas o trilho anda para o lado.
+   A altura da seção vem do js/combinacoes.js, conforme o comprimento do trilho. */
+.combinacoes-palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 620px;
+    overflow: clip;
+}
+
+.combinacoes-trilho {
+    display: flex;
+    align-items: center;
+    gap: 2.5vw;
+    width: max-content;
+    height: 100%;
+    padding: 70px var(--margem) 0;
+    will-change: transform;
+}
+
+.combinacoes-trilho header {
+    width: min(48vw, 760px);
+}
+
+.combinacoes-trilho header h2 {
+    font-size: clamp(3rem, 7.4vw, 7rem);
+}
+
+.combinacoes-trilho header h2 span {
+    display: block;
+}
+
+.combinacoes-trilho header p {
+    max-width: 28ch;
+    margin-top: 1.6rem;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: #45454a;
+}
+
+.combo {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 82vw;
+    max-width: 1400px;
+    height: 74vh;
+    color: #fff;
+    background: var(--cor);
+    border-radius: 44px;
+}
+
+.combo.claro {
+    color: #0c0c0d;
+}
+
+.combo-texto {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 40%;
+    padding: 3.4vw;
+}
+
+.combo h3 {
+    font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+}
+
+.combo h3 span {
+    display: block;
+    font-weight: 300;
+}
+
+.combo ul {
+    margin: auto 0 1.8rem;
+    list-style: none;
+}
+
+.combo li {
+    padding: 0.35rem 0;
+    line-height: 1.35;
+}
+
+.combo li a:hover {
+    text-decoration: underline;
+}
+
+.combo .botao {
+    color: #0c0c0d;
+    background: #fff;
+}
+
+/* Os produtos passam da borda do cartão e andam em velocidades diferentes */
+.combo img {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 34px 28px rgba(0, 0, 0, 0.35));
+    transform: translateX(calc(var(--longe, 0) * var(--fundura) * 1px)) rotate(calc(var(--longe, 0) * 7deg + var(--giro)));
+}
+
+.combo img:nth-of-type(1) { --fundura: 90; --giro: 0deg; z-index: 1; left: 45%; top: -7%; width: 32%; height: 106%; }
+.combo img:nth-of-type(2) { --fundura: 240; --giro: 7deg; left: 72%; top: 4%; width: 23%; height: 46%; }
+.combo img:nth-of-type(3) { --fundura: 380; --giro: -6deg; z-index: 2; left: 73%; top: 52%; width: 22%; height: 42%; }
+
+@media (max-width: 820px) {
+    .combinacoes-trilho header { width: 80vw; }
+    .combo { width: 86vw; }
+    .combo-texto { width: 100%; }
+    .combo img { opacity: 0.35; }
+}

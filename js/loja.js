@@ -4,7 +4,7 @@ import { mostrarEntrada } from './entrada.js';
 import { iniciarAbertura } from './abertura.js';
 import { iniciarVitrine } from './vitrine.js';
 import { iniciarCatalogo } from './catalogo.js';
-import { iniciarRoda } from './roda.js';
+import { iniciarCombinacoes } from './combinacoes.js';
 import { iniciarAvaliacoes } from './avaliacoes.js';
 import './faixa.js';
 import './sobre.js';
@@ -23,7 +23,7 @@ try {
     iniciarAbertura(produtos);
     iniciarVitrine(produtos);
     iniciarCatalogo(produtos);
-    iniciarRoda(produtos);
+    iniciarCombinacoes(produtos);
     iniciarAvaliacoes(produtos);
     await mostrarEntrada(produtos);
 } catch (erro) {
