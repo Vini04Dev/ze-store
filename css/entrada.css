@@ -158,5 +158,16 @@
 
 @media (max-width: 820px) {
     .entrada { --alto: min(56svh, 88vw, 580px); }
-    .entrada p { top: 13%; font-size: 17vw; }
+    /* O nome fica junto, logo acima da pilha */
+    .entrada .nome {
+        position: absolute;
+        bottom: calc(50% + var(--alto) / 2 + 4svh);
+        left: 0;
+        display: flex;
+        justify-content: center;
+        gap: 0.16em;
+        width: 100%;
+        font-size: min(17vw, 11svh);
+    }
+    .entrada p { position: static; font-size: inherit; transform: none; }
 }

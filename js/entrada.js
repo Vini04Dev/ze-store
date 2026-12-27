@@ -105,7 +105,7 @@ export async function mostrarEntrada(produtos) {
     const camada = document.createElement('div');
     camada.className = leve ? 'entrada leve' : 'entrada';
     camada.setAttribute('aria-hidden', 'true');
-    camada.innerHTML = '<p class="esquerda"><span>Zé</span></p><p class="direita"><span>Store</span></p><output>0</output><i class="linha"></i>';
+    camada.innerHTML = '<div class="nome"><p class="esquerda"><span>Zé</span></p><p class="direita"><span>Store</span></p></div><output>0</output><i class="linha"></i>';
     raiz.append(camada);
 
     const contador = camada.querySelector('output');
