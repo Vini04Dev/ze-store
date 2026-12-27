@@ -106,7 +106,7 @@
     height: auto;
     margin-inline: auto;
     filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
-    transform: translateY(calc((1 - var(--abre, 1)) * 12svh)) scale(calc(0.8 + 0.2 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -8deg));
+    transform: translateY(calc((1 - var(--abre, 1)) * 12svh)) scale(calc(0.72 + 0.28 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -8deg));
 }
 
 .frases p {
