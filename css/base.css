@@ -172,16 +172,18 @@ h2 span {
 }
 
 /* A logo mora no meio da barra. Na abertura ela é grande e entra na barra com a rolagem:
-   --entrou vai de 0 a 1 e é calculado no js/abertura.js. */
+   --entrou vai de 0 a 1 e é calculado no js/abertura.js. Ela tem o tamanho grande e é
+   reduzida para a barra, porque o Safari borra o que é ampliado. */
 .marca {
     --entrou: 1;
     --topo: 21px;
-    --escala: calc(1 + (var(--razao, 6) - 1) * (1 - var(--entrou)));
+    --pequena: 56px;
+    --escala: calc((1 + (var(--razao, 1) - 1) * (1 - var(--entrou))) / var(--razao, 1));
     position: fixed;
     top: 0;
     left: 50%;
     z-index: 21;
-    width: 56px;
+    width: calc(var(--pequena) * var(--razao, 1));
     aspect-ratio: 1474 / 1461;
     transform: translate(-50%, calc(var(--topo) + var(--descida, 0px) * (1 - var(--entrou)))) scale(var(--escala));
     transform-origin: 50% 0;

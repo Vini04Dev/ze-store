@@ -1,6 +1,6 @@
 // Vitrine: a rolagem escolhe a categoria e move as palavras do fundo.
 import { reais } from './produtos.js';
-import { limitar } from './rolagem.js';
+import { limitar, tela } from './rolagem.js';
 
 const CENAS = [
     {
@@ -55,7 +55,7 @@ export function iniciarVitrine(produtos) {
         const andou = limitar(-topo / percurso());
         const indice = Math.min(CENAS.length - 1, Math.floor(andou * CENAS.length));
         palco.style.setProperty('--anda', andou.toFixed(4));
-        const naTela = topo < innerHeight * 0.55 && topo > -secao.offsetHeight + innerHeight * 0.45;
+        const naTela = topo < tela.altura * 0.55 && topo > -secao.offsetHeight + tela.altura * 0.45;
         const novoTom = naTela ? CENAS[indice].categoria : '';
         if (novoTom !== tom) document.body.dataset.tom = tom = novoTom;
         if (indice === atual) return;

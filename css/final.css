@@ -97,16 +97,16 @@
     grid-template-columns: 1fr 1.35fr;
     align-items: center;
     gap: 6vw;
-    min-height: 100vh;
+    min-height: 100svh;
     padding-block: 8rem;
 }
 
 #sobre .ze {
-    width: min(100%, 56vh, 420px);
+    width: min(100%, 56svh, 420px);
     height: auto;
     margin-inline: auto;
     filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
-    transform: translateY(calc((1 - var(--abre, 1)) * 12vh)) scale(calc(0.8 + 0.2 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -8deg));
+    transform: translateY(calc((1 - var(--abre, 1)) * 12svh)) scale(calc(0.8 + 0.2 * var(--abre, 1))) rotate(calc((1 - var(--abre, 1)) * -8deg));
 }
 
 .frases p {

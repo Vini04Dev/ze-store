@@ -1,6 +1,6 @@
 // Combinações: enquanto a página desce, os cartões entram pelo lado, um por cima do outro.
 // Depois do último, a rolagem volta ao normal.
-import { limitar, seguirRolagem } from './rolagem.js';
+import { limitar, seguirRolagem, tela } from './rolagem.js';
 
 const COMBINACOES = [
     { titulo: 'viajar', cor: '#e2a05f', claro: true, ids: [1, 3, 9] },
@@ -9,7 +9,7 @@ const COMBINACOES = [
     { titulo: 'os dias frios', cor: '#35503f', ids: [15, 16, 4] },
 ];
 
-// Em larguras de tela: onde o primeiro cartão espera, a distância entre eles e a pausa no fim
+// Em trechos de rolagem: onde o primeiro cartão espera, a distância entre eles e a pausa no fim
 const ENTRADA = 0.5;
 const PASSO = 0.92;
 const PAUSA = 0.3;
@@ -28,13 +28,19 @@ export function iniciarCombinacoes(produtos) {
 
     const cartoes = [...palco.querySelectorAll('.combo')];
 
-    // Quanto rolar até o cartão chegar ao lugar dele, em larguras de tela
-    const chegada = i => ENTRADA + i * PASSO;
-    const percurso = (chegada(COMBINACOES.length - 1) + PAUSA) * 100;
-    secao.style.height = `calc(${percurso}vw + 100vh)`;
+    // No celular o primeiro cartão espera mais longe, para não cobrir o título
+    const entrada = tela.largura > 820 ? ENTRADA : 1;
+    // Trecho em que o cartão chega ao lugar dele
+    const chegada = i => entrada + i * PASSO;
+    const percurso = chegada(COMBINACOES.length - 1) + PAUSA;
+    // Um trecho é uma largura de tela; em tela em pé, quase uma altura, para os cartões não voarem
+    const trecho = () => Math.max(tela.largura, tela.altura * 0.85);
+    const medir = () => { secao.style.height = `${percurso * trecho() + tela.altura}px`; };
+    addEventListener('resize', medir);
+    medir();
 
     seguirRolagem({
-        alvo: () => limitar(-secao.getBoundingClientRect().top / innerWidth, 0, percurso / 100),
+        alvo: () => limitar(-secao.getBoundingClientRect().top / trecho(), 0, percurso),
         suavidade: 0.16,
         precisao: 0.0004,
         mostrar(andou) {
@@ -54,6 +60,6 @@ export function iniciarCombinacoes(produtos) {
     palco.addEventListener('focusin', ({ target }) => {
         const i = cartoes.indexOf(target.closest('.combo'));
         if (i < 0 || !target.matches(':focus-visible')) return;
-        scrollTo({ top: secao.offsetTop + chegada(i) * innerWidth });
+        scrollTo({ top: secao.offsetTop + chegada(i) * trecho() });
     });
 }

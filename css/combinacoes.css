@@ -3,7 +3,7 @@
 .combinacoes-palco {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100svh;
     min-height: 620px;
     overflow: clip;
 }
@@ -35,7 +35,7 @@
    Os limites em px evitam que, em telas grandes, as fotos cresçam muito além do tamanho real. */
 .combo {
     --largo: min(84vw, 1640px);
-    --alto: min(74vh, 660px);
+    --alto: min(74svh, 660px);
     --borda: min(2vw, 30px);
     position: absolute;
     top: calc(50% - var(--alto) / 2 + 35px);
