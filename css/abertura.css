@@ -13,7 +13,7 @@
 /* A frase acompanha a base da logo, que tem o centro a 44,5% da altura (js/abertura.js) */
 .palco h1 {
     position: absolute;
-    top: calc(44.5vh + min(60vh, 44vw) / 2 + 4vh);
+    top: calc(44.5vh + min(54vh, 42vw, 520px) / 2 + 4vh);
     left: 50%;
     width: min(90vw, 22em);
     font-size: clamp(1.4rem, 2.3vw, 2.2rem);

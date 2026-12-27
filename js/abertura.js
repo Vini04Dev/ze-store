@@ -8,7 +8,7 @@ export function iniciarAbertura() {
 
     // Tamanho e posição da logo grande; o css/abertura.css usa as mesmas medidas para a frase
     function medir() {
-        const largura = Math.min(innerHeight * 0.6, innerWidth * 0.44);
+        const largura = Math.min(innerHeight * 0.54, innerWidth * 0.42, 520);
         const altura = largura * marca.offsetHeight / marca.offsetWidth;
         const naBarra = marca.offsetTop + parseFloat(getComputedStyle(marca).getPropertyValue('--topo'));
         marca.style.setProperty('--razao', largura / marca.offsetWidth);
