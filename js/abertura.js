@@ -29,7 +29,9 @@ export function iniciarAbertura(produtos) {
     function medir() {
         const largura = Math.min(innerHeight * 0.6, innerWidth * 0.44);
         marca.style.setProperty('--razao', largura / marca.offsetWidth);
-        marca.style.setProperty('--descida', `${innerHeight * 0.13}px`);
+        // O centro da logo fica a 44,5% da altura, em qualquer proporção de tela
+        const naBarra = marca.offsetTop + parseFloat(getComputedStyle(marca).getPropertyValue('--topo'));
+        marca.style.setProperty('--descida', `${innerHeight * 0.445 - largura * marca.offsetHeight / marca.offsetWidth / 2 - naBarra}px`);
         acordar();
     }
 
