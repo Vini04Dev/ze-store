@@ -1,5 +1,7 @@
 // Combinações: enquanto a página desce, os cartões entram pelo lado, um por cima do outro.
 // Depois do último, a rolagem volta ao normal.
+import { limitar, seguirRolagem } from './rolagem.js';
+
 const COMBINACOES = [
     { titulo: 'viajar', cor: '#e2a05f', claro: true, ids: [1, 3, 9] },
     { titulo: 'jogar', cor: '#4564dd', ids: [14, 12, 11] },
@@ -25,45 +27,33 @@ export function iniciarCombinacoes(produtos) {
         </article>`).join(''));
 
     const cartoes = [...palco.querySelectorAll('.combo')];
-    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let atual = null;
-    let rodando = false;
 
     // Quanto rolar até o cartão chegar ao lugar dele, em larguras de tela
     const chegada = i => ENTRADA + i * PASSO;
     const percurso = (chegada(COMBINACOES.length - 1) + PAUSA) * 100;
     secao.style.height = `calc(${percurso}vw + 100vh)`;
 
-    function quadro() {
-        const alvo = Math.min(percurso / 100, Math.max(0, -secao.getBoundingClientRect().top / innerWidth));
-        const falta = alvo - (atual ?? alvo);
-        rodando = !parado && Math.abs(falta) > 0.0004;
-        atual = rodando ? atual + falta * 0.16 : alvo;
-        cartoes.forEach((cartao, i) => {
-            // longe: 0 no lugar, 1 a uma tela de distância. coberto: quanto o próximo já passou por cima
-            const longe = Math.max(0, chegada(i) - atual);
-            const coberto = i === cartoes.length - 1 ? 0 : Math.min(1, Math.max(0, (atual - chegada(i)) / PASSO));
-            cartao.style.setProperty('--longe', longe.toFixed(4));
-            cartao.style.setProperty('--coberto', coberto.toFixed(4));
-        });
-        // O título some antes de o primeiro cartão terminar de cobrir
-        titulo.style.opacity = Math.min(1, Math.max(0, (chegada(0) - atual) * 6)).toFixed(3);
-        if (rodando) requestAnimationFrame(quadro);
-    }
-
-    function acordar() {
-        if (rodando) return;
-        rodando = true;
-        requestAnimationFrame(quadro);
-    }
+    seguirRolagem({
+        alvo: () => limitar(-secao.getBoundingClientRect().top / innerWidth, 0, percurso / 100),
+        suavidade: 0.16,
+        precisao: 0.0004,
+        mostrar(andou) {
+            cartoes.forEach((cartao, i) => {
+                // longe: 0 no lugar, 1 a uma tela de distância. coberto: quanto o próximo já passou por cima
+                const longe = Math.max(0, chegada(i) - andou);
+                const coberto = i === cartoes.length - 1 ? 0 : limitar((andou - chegada(i)) / PASSO);
+                cartao.style.setProperty('--longe', longe.toFixed(4));
+                cartao.style.setProperty('--coberto', coberto.toFixed(4));
+            });
+            // O título some antes de o primeiro cartão terminar de cobrir
+            titulo.style.opacity = limitar((chegada(0) - andou) * 6).toFixed(3);
+        },
+    });
 
     // Pelo teclado, leva a página até o cartão que recebeu o foco
     palco.addEventListener('focusin', ({ target }) => {
         const i = cartoes.indexOf(target.closest('.combo'));
-        if (i >= 0 && target.matches(':focus-visible')) scrollTo({ top: secao.getBoundingClientRect().top + scrollY + chegada(i) * innerWidth });
+        if (i < 0 || !target.matches(':focus-visible')) return;
+        scrollTo({ top: secao.offsetTop + chegada(i) * innerWidth });
     });
-
-    addEventListener('scroll', acordar, { passive: true });
-    addEventListener('resize', acordar);
-    acordar();
 }

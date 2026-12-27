@@ -39,6 +39,7 @@ Then open http://localhost:5080.
 | `js/carrinho.js` | Shopping cart |
 | `js/entrada.js` | Entrance with the card stack |
 | `js/abertura.js`, `js/vitrine.js`, `js/combinacoes.js` | Scroll-driven opening, showcase and horizontal section |
+| `js/rolagem.js` | Smooth scroll tracking shared by those sections |
 | `js/catalogo.js`, `js/avaliacoes.js` | Filters and reviews |
 | `js/faixa.js`, `js/sobre.js` | Moving strip, About section and closing call |
 | `js/vidro.js` | Glass effect |
