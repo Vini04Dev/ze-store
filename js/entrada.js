@@ -16,8 +16,8 @@ const INTERVALO = 240;
 const PAUSA = 550;
 const EXPANSAO = 1500;
 
-// Escala da página enquanto ela é o último cartão, e a inclinação dele em graus
-const MINIATURA = 0.62;
+// No último cartão: quanto da largura a logo ocupa e a inclinação em graus
+const LARGURA_LOGO = 0.82;
 const GIRO_FINAL = -2;
 
 const raiz = document.documentElement;
@@ -50,14 +50,14 @@ function cair(cartao, { x, giro }, i) {
     ], { duration: 1000, delay: (CARTOES.length - i) * 45, easing: 'cubic-bezier(0.55, 0.06, 0.68, 0.19)', fill: 'forwards' });
 }
 
-function expandir(largura, altura) {
+function expandir(largura, altura, miniatura) {
     const { style } = document.body;
     return new Promise(pronto => {
         const inicio = performance.now();
         requestAnimationFrame(function quadro(agora) {
             const passou = limitar((agora - inicio) / EXPANSAO);
             const t = suave(passou);
-            const escala = entre(MINIATURA, 1, t);
+            const escala = entre(miniatura, 1, t);
             const l = entre(largura, innerWidth, t) / escala;
             const a = entre(altura, innerHeight, t) / escala;
             style.transform = `rotate(${entre(GIRO_FINAL, 0, t)}deg) scale(${escala})`;
@@ -115,10 +115,12 @@ export async function mostrarEntrada(produtos) {
         await espera(INTERVALO);
     }
 
-    // O último cartão é a página inteira, recortada e em miniatura
-    const [l, a] = [largura / MINIATURA, altura / MINIATURA];
+    // O último cartão é a página inteira, recortada e reduzida até a logo caber nele
+    const logo = document.querySelector('.marca').getBoundingClientRect().width;
+    const miniatura = largura * LARGURA_LOGO / logo;
+    const [l, a] = [largura / miniatura, altura / miniatura];
     body.style.visibility = 'visible';
-    subir(body, { x: 0, y: 0, giro: GIRO_FINAL, escala: MINIATURA }, 1, curva => folha((innerWidth - l) / 2, (innerHeight - a) / 2, l, a, 24, curva));
+    subir(body, { x: 0, y: 0, giro: GIRO_FINAL, escala: miniatura }, 1, curva => folha((innerWidth - l) / 2, (innerHeight - a) / 2, l, a, 24, curva));
     contar(1);
     await espera(1200 + PAUSA - INTERVALO);
 
@@ -127,7 +129,7 @@ export async function mostrarEntrada(produtos) {
     cartoes.forEach((elemento, i) => cair(elemento, CARTOES[i], i));
     body.getAnimations().forEach(animacao => animacao.cancel());
     setTimeout(() => raiz.classList.add('revelando'), EXPANSAO * 0.45);
-    await expandir(largura, altura);
+    await expandir(largura, altura, miniatura);
     // Espera a frase terminar de aparecer antes de soltar a rolagem
     await new Promise(r => setTimeout(r, 450));
 
