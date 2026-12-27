@@ -49,7 +49,7 @@
 .revelando .marca { translate: none; }
 
 .entrada {
-    --alto: min(56vh, 580px);
+    --alto: min(56vh, 46vw, 580px);
     position: fixed;
     inset: 0;
     z-index: 1;

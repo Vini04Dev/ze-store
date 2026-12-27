@@ -84,7 +84,7 @@ export async function mostrarEntrada(produtos) {
         linha.style.transform = `scaleX(${parte})`;
     };
 
-    const altura = Math.min(innerHeight * 0.56, 580);
+    const altura = Math.min(innerHeight * 0.56, innerWidth * 0.46, 580);
     const largura = altura * 0.8;
     const fotos = CARTOES.map(({ id }) => {
         const foto = new Image();
