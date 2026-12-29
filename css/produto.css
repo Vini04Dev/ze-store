@@ -1,4 +1,4 @@
-/* Página de produto. */
+/* Página de produto */
 .produto {
     display: grid;
     grid-template-columns: 1.15fr 1fr;

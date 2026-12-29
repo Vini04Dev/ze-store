@@ -1,4 +1,4 @@
-/* Base: cores, vidro, botões e a barra suspensa. */
+/* Base: cores, vidro, botões e a barra suspensa */
 @property --tom { syntax: '<color>'; inherits: true; initial-value: #b9bcc4; }
 
 :root {

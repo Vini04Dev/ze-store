@@ -1,4 +1,4 @@
-// Página inicial: carrega os produtos e inicia cada seção.
+// Página inicial: carrega os produtos e inicia cada seção
 import { carregarProdutos } from './produtos.js';
 import { mostrarEntrada } from './entrada.js';
 import { iniciarAbertura } from './abertura.js';

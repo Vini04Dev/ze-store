@@ -1,4 +1,4 @@
-// Entrada da loja: os produtos sobem e se empilham, e o último cartão expande até virar a página.
+// Entrada da loja: os produtos sobem e se empilham, e o último cartão expande até virar a página
 import { leve, limitar, tela } from './rolagem.js';
 
 const CARTOES = [

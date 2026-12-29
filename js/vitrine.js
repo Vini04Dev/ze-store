@@ -1,4 +1,4 @@
-// Vitrine: a rolagem escolhe a categoria e move as palavras do fundo.
+// Vitrine: a rolagem escolhe a categoria e move as palavras do fundo
 import { reais } from './produtos.js';
 import { leve, limitar, tela } from './rolagem.js';
 

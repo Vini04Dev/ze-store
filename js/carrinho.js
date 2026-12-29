@@ -1,4 +1,4 @@
-// Carrinho guardado no navegador: { id do produto: quantidade }.
+// Carrinho guardado no navegador: { id do produto: quantidade }
 import { carregarProdutos, reais } from './produtos.js';
 
 const CHAVE = 'ze-store-carrinho';

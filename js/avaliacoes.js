@@ -1,4 +1,4 @@
-// Avaliações: exemplos de recados, cada um ligado a um produto pelo id.
+// Avaliações: exemplos de recados, cada um ligado a um produto pelo id
 const AVALIACOES = [
     { cliente: 'Italo', produto: 3, nota: 5, texto: 'Jaqueta muito boa, tecido excelente e a modelagem é show demais!' },
     { cliente: 'Mariana', produto: 18, nota: 5, texto: 'Produto de altíssima qualidade! Super confortável e chegou antes do prazo.' },

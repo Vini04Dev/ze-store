@@ -1,4 +1,4 @@
-/* Catálogo: filtros e cartões, também usados na página de produto. */
+/* Catálogo: filtros e cartões, também usados na página de produto */
 #catalogo {
     padding-block: 9rem 6rem;
 }
@@ -79,7 +79,7 @@
     }
 }
 
-/* O link cobre o cartão inteiro; o botão de adicionar fica por cima */
+/* O link cobre o cartão inteiro */
 .cartao a::after {
     content: '';
     position: absolute;

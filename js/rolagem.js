@@ -1,4 +1,4 @@
-// O que as animações ligadas à rolagem têm em comum.
+// O que as animações ligadas à rolagem têm em comum
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Aparelhos de toque recebem animações mais leves; o CSS usa a mesma condição.

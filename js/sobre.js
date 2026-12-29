@@ -1,4 +1,4 @@
-// Seção Sobre e convite final: abrem, acendem e giram com a rolagem.
+// Seção Sobre e convite final: abrem, acendem e giram com a rolagem
 import { leve, limitar, tela } from './rolagem.js';
 
 // Põe cada palavra em um elemento; o CSS acende uma por vez conforme --acesa sobe

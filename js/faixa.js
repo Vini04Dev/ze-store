@@ -1,4 +1,4 @@
-// Faixa: repete os recados para ela correr sem emenda.
+// Faixa: repete os recados para ela correr sem emenda
 export function iniciarFaixa() {
     const trilho = document.querySelector('.faixa div');
     const lista = trilho.firstElementChild;

@@ -1,4 +1,4 @@
-// Catálogo com filtro por categoria e ordem.
+// Catálogo com filtro por categoria e ordem
 import { cartao } from './produtos.js';
 
 const ORDENS = {
